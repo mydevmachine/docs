@@ -82,6 +82,26 @@ if (!existsSync(sourceDir)) {
 const allFiles = walk(sourceDir).map((p) => p.split('\\').join('/'))
 const keptFiles = allFiles.filter((f) => f !== 'index.md' && !DROPPED.has(f))
 
+// Guides this repository owns, about the site's own subjects (the macOS app).
+// They are published under /guides/ beside the CLI's. A CLI guide with the
+// same file name wins, so a guide can move to the CLI without a change here.
+const siteGuidesDir = join(root, 'guides')
+const SITE_GUIDES_BLOB = 'https://github.com/mydevmachine/docs/blob/main/guides'
+const cliPaths = new Set(keptFiles.map(publicPath))
+const siteGuides = existsSync(siteGuidesDir)
+  ? readdirSync(siteGuidesDir)
+      .filter((name) => name.endsWith('.md') && !cliPaths.has(GUIDES_PREFIX + name))
+      .sort()
+  : []
+const sources = [
+  ...keptFiles.map((relPath) => ({ relPath, file: join(sourceDir, relPath), sourcePath: `docs/${relPath}` })),
+  ...siteGuides.map((name) => ({
+    relPath: GUIDES_PREFIX + name,
+    file: join(siteGuidesDir, name),
+    sourcePath: `${SITE_GUIDES_BLOB}/${name}`,
+  })),
+]
+
 const indexRaw = existsSync(join(sourceDir, 'index.md')) ? readFileSync(join(sourceDir, 'index.md'), 'utf8') : ''
 
 function parseIndexOrder(markdown) {
@@ -188,8 +208,8 @@ for (const relPath of walkAssets(sourceDir)) {
 
 const pages = []
 
-for (const relPath of keptFiles) {
-  const { meta, content: raw } = splitFrontmatter(readFileSync(join(sourceDir, relPath), 'utf8'))
+for (const { relPath, file, sourcePath } of sources) {
+  const { meta, content: raw } = splitFrontmatter(readFileSync(file, 'utf8'))
   const title = publicPath(relPath) === 'guides/index.md' ? 'All guides' : firstHeading(raw, relPath)
   const section = sectionFor(relPath)
   const body = rewriteAssets(rewriteLinks(raw.replace(/^#\s+.+\n/, ''), relPath), relPath)
@@ -210,7 +230,7 @@ for (const relPath of keptFiles) {
     `title: ${JSON.stringify(title)}`,
     `section: ${JSON.stringify(section)}`,
     `order: ${orderFor(relPath)}`,
-    `sourcePath: ${JSON.stringify(`docs/${relPath}`)}`,
+    `sourcePath: ${JSON.stringify(sourcePath)}`,
     `summary: ${JSON.stringify(summary)}`,
     ...Object.entries(guide).map(([key, value]) => `${key}: ${JSON.stringify(value)}`),
     '---',
@@ -267,4 +287,4 @@ writeFileSync(
 )
 console.log(`fetch-docs: CLI version ${cliVersion ?? 'unknown'}`)
 
-console.log(`fetch-docs: wrote ${pages.length} pages from ${sourceDir} to ${relative(root, outDir)}`)
+console.log(`fetch-docs: wrote ${pages.length} pages from ${sourceDir} to ${relative(root, outDir)} (${siteGuides.length} from guides/)`)

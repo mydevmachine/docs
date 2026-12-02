@@ -69,6 +69,12 @@ const installLines = [
 
 const appDmg = 'https://github.com/mydevmachine/app-releases/releases/latest/download/Devmachine.dmg'
 const macFeatures = ['Guided setup', 'Operator session', 'Sessions side by side', 'Scheduled tasks', 'Chats with Claude or Codex', 'All machines at a glance']
+const macNew = [
+  { title: 'All in one', body: 'One page for everything your coding agents ask. Answer from the page, or from an island over any app.', href: `${base}app/#all-in-one` },
+  { title: 'A control panel', body: 'Several Homes, and Home in its own window on a second display.', href: `${base}app/#own-window` },
+  { title: 'Widgets you press', body: 'Buttons, toggles and sliders over your own commands, beside stat cards, uptime bars and your agents.', href: `${base}app/#control-widgets` },
+  { title: 'Themes', body: 'Three built in. Carry your own in a package: one YAML file of colours.', href: `${base}app/#themes` },
+]
 const appSteps = [
   { title: 'Download Devmachine for Mac.', body: 'Drag it to Applications and open it.' },
   { title: 'Let it set you up.', body: 'Run each setup step in a terminal inside the app, or let Claude Code or Codex do it for you.' },
@@ -438,6 +444,16 @@ const jsonLd = [
             <a href="https://github.com/mydevmachine/app-releases/releases" class="underline underline-offset-2 hover:text-white">All releases →</a>
           </p>
         </div>
+      </div>
+      <div class="grid-cards grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 mt-12">
+        {
+          macNew.map((item) => (
+            <a href={item.href} class="block p-5 hover:bg-white/5 min-w-0">
+              <h3 class="text-lg font-light tracking-tight mb-2">{item.title}</h3>
+              <p class="text-sm text-[#9a9a9a] leading-relaxed">{item.body}</p>
+            </a>
+          ))
+        }
       </div>
     </div>
   </section>
