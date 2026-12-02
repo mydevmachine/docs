@@ -13,6 +13,8 @@ interface Section {
   title: string
   body: string
   prompts?: string[]
+  code?: string
+  link?: { href: string; label: string }
   shots: Shot[]
 }
 
@@ -155,6 +157,12 @@ const allSections: Section[] = [
     ],
   },
   {
+    id: 'all-in-one',
+    title: 'All in one: what your agents ask',
+    body: 'All in one is a page in the sidebar for everything your coding agents ask. It reads the screen of every Claude Code session, on this Mac or on a workspace, and lists the ones waiting for you, oldest first, above every session and its state. Each one opens as a card: press an option or type an answer, and it is typed into the session. While something waits, an island at the top of the screen says so over any app. Click it to answer from there, without bringing Devmachine forward. Turn the island off from the page.',
+    shots: [],
+  },
+  {
     id: 'drop-files',
     title: 'Drop files onto a session',
     body: 'Drag files from Finder onto a session and they land on its machine, with the path typed at the prompt for you. Paste an image with ⌘V and it works the same way. Each file keeps its name plus the time, so nothing gets overwritten.',
@@ -211,6 +219,68 @@ const allSections: Section[] = [
         caption: 'The compact map, in the free space.',
       },
     ],
+  },
+  {
+    id: 'home-pages',
+    title: 'Several Homes',
+    body: 'Home can be more than one page, like desktops on a computer. Turn the page with the dots under Home, a sideways swipe, the arrows at the sides, or ⌃⌘← and ⌃⌘→. The + beside the dots makes a page, and dragging a dot reorders them. A page you have seen stays in memory, so turning back reloads nothing. Only the page on screen runs its widgets. Each page is a file in your configuration folder, so the CLI and your coding agent can write one too.',
+    code: 'devmachine widgets add devmachine-app/clock --page panel\ndevmachine widgets pages',
+    link: { href: `${base}how-it-works/home-has-pages/`, label: 'Where a page lives, and what the CLI does →' },
+    shots: [],
+  },
+  {
+    id: 'own-window',
+    title: 'Home and All in one in their own windows',
+    body: 'Home and All in one can each leave the main window, so a second display works as a control panel. Choose Open Home in Its Own Window, or Open All in one in Its Own Window, in the View menu or in ⌘K. Move to the Next Display sends the window round your displays. A session you pick there opens in the main window. Closing the window brings the place back.',
+    link: { href: `${base}guides/a-control-panel-home/`, label: 'Guide: a control panel on a second display →' },
+    shots: [],
+  },
+  {
+    id: 'control-widgets',
+    title: 'Widgets you press',
+    body: 'A control widget is a tile to press: a button, a button you hold for a second before it runs, a toggle, a grid of buttons, a slider, a select, and a launcher that opens a web page, a session or a workspace. Each one runs a command you wrote, here or on a machine or a workspace. A command written in a board waits for your Allow, and asks again when it changes.',
+    code: `- id: lamp
+  title: Desk lamp
+  source: {kind: command, run: lamp, args: [state], every: 10s}
+  view:
+    kind: toggle
+    is_on: '== "on"'
+    turn_on: {run: lamp, args: ["on"]}
+    turn_off: {run: lamp, args: ["off"]}`,
+    link: { href: `${base}how-it-works/control-widgets/`, label: 'Every control, and what one approval covers →' },
+    shots: [],
+  },
+  {
+    id: 'dashboard-widgets',
+    title: 'Widgets for numbers',
+    body: 'A stat card shows a number, how it moved and its history. A progress ring shows a value against a goal. An uptime bar shows how often a check was up. A status grid draws one cell per service, a top list ranks items with a bar each, a time series charts one value over 1h, 24h or 7d, a heatmap draws activity by day, and a log keeps the last lines that match a pattern. Anything can feed them: a command, an address, or a package. A web widget can also drop its border and be the page alone.',
+    code: `- id: site
+  title: Site
+  source: {kind: url, url: "https://example.com/health", every: 60s}
+  view: {kind: uptime, ok: "< 300", warn: "< 500", window: 24h, slices: 48}
+  frame: {x: 24, y: 200, w: 480}
+  size: auto`,
+    link: { href: `${base}how-it-works/dashboard-widgets/`, label: 'Each view, and where its history comes from →' },
+    shots: [],
+  },
+  {
+    id: 'agent-widgets',
+    title: 'Your agents on Home',
+    body: 'Six widgets put your coding agents on Home. Approvals lists the sessions waiting for you with their options; an option that does not plainly refuse needs a second tap on Confirm, so a stray touch sends nothing. Sessions lists every agent session by state. Tokens adds today and the last seven days across agents. Scheduled tasks shows each next run and last result. Quick prompt sends one prompt as a new chat. Pull request checks lists your open pull requests, the failing ones first.',
+    code: `- id: approvals
+  type: devmachine-app/agent-approvals
+  frame: {x: 24, y: 24, w: 320}
+  size: auto`,
+    link: { href: `${base}how-it-works/agent-widgets/`, label: 'Why answering takes two taps, and the rest →' },
+    shots: [],
+  },
+  {
+    id: 'themes',
+    title: 'Themes',
+    body: 'Every colour and corner in the app comes from a theme. Three ship with it: Obsidian, the new default, Daylight, a light one, and Campfire, a warm dark one. Pick one in Settings → Appearance → Theme; the app changes at once. A package can carry more: a theme is one YAML file of colours in its themes folder, and a package in your configuration folder is enough. The CLI checks it, contrast included, so text stays readable.',
+    code: 'devmachine themes list\ndevmachine themes validate\ndevmachine themes schema',
+    link: { href: `${base}guides/a-theme-in-your-own-package/`, label: 'Guide: a theme in your own package →' },
+    shots: [],
   },
   {
     id: 'stats',
@@ -389,6 +459,13 @@ const features = [
   { title: 'Quick chat', body: '⌃⌥Space over any app asks Claude or Codex, on your own login.' },
   { title: 'Chats', body: 'Read only chats with Claude or Codex on any workspace. No API key.' },
   { title: 'Ask', body: 'Side questions about a running session, answered from its transcript.' },
+  { title: 'All in one', body: 'One page for what your coding agents ask, with an island over any app.' },
+  { title: 'Several Homes', body: 'Pages of widgets, turned with dots, a swipe or the keyboard.' },
+  { title: 'A second display', body: 'Home and All in one in their own windows, as a control panel.' },
+  { title: 'Widgets you press', body: 'Buttons, toggles, sliders, selects and launchers, over your own commands.' },
+  { title: 'Widgets for numbers', body: 'Stat, progress, uptime, grid, top list, time series, heatmap and log.' },
+  { title: 'Agent widgets', body: 'Approvals, sessions, tokens, scheduled tasks, quick prompt and pull request checks.' },
+  { title: 'Themes', body: 'Three built in, and more from a package. Contrast is checked.' },
   { title: 'Home, stats and health', body: 'RAM, disk, load, containers and a health check of every machine.' },
   { title: 'A network map', body: 'Your machines by place, with their sites, links and workspaces.' },
   { title: 'Map as wallpaper', body: 'A photo, a gradient or your network behind Home.' },
@@ -408,6 +485,10 @@ const cliEquivalents = [
   { what: 'Add a package', cmd: 'devmachine packages add claude-code --workspace acme', href: `${base}reference/commands/#packages` },
   { what: 'Schedule a prompt', cmd: 'devmachine scheduled add --workspace acme --name "Monthly briefing" --folder ~/acme-web --harness claude --prompt "Brief me on last month" --every monthly --day 1 --at 09:00', href: `${base}reference/commands/#scheduled` },
   { what: 'Ask a question', cmd: 'devmachine chat send --workspace acme -- "How does billing round amounts?"', href: `${base}reference/commands/#chat` },
+  { what: 'Add a widget to a Home page', cmd: 'devmachine widgets add devmachine-app/clock --page panel', href: `${base}reference/commands/#widgets` },
+  { what: 'List the Home pages', cmd: 'devmachine widgets pages', href: `${base}reference/commands/#widgets` },
+  { what: 'List the themes of your packages', cmd: 'devmachine themes list', href: `${base}reference/commands/#themes` },
+  { what: 'Check a theme', cmd: 'devmachine themes validate', href: `${base}reference/commands/#themes` },
   { what: 'Send a file to a workspace', cmd: 'devmachine upload mockup.png --workspace acme', href: `${base}reference/commands/#upload` },
   { what: 'See machine stats', cmd: 'devmachine stats', href: `${base}reference/commands/#stats` },
   { what: 'Run the health check', cmd: 'devmachine doctor', href: `${base}reference/commands/#doctor` },
@@ -507,6 +588,16 @@ const jsonLd = [
                     </li>
                   ))}
                 </ul>
+              )}
+              {section.code && (
+                <pre class="mt-5 border hairline bg-[var(--card)] px-3 py-2 font-mono text-xs overflow-x-auto"><code>{section.code}</code></pre>
+              )}
+              {section.link && (
+                <p class="text-sm mt-4">
+                  <a href={section.link.href} class="underline underline-offset-2 text-[var(--muted)] hover:text-[var(--ink)]">
+                    {section.link.label}
+                  </a>
+                </p>
               )}
               {section.id === 'scheduled' && (
                 <p class="text-sm mt-4">
