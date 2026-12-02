@@ -1,0 +1,21 @@
+src/pages/app.astro
+  s_18f1c106805a76::t_262f73ccec36f6 16-17,159-164,223-284,462-468,488-491,592-601
+src/pages/index.astro
+  s_18f1c106805a76::t_a78ef4e318d23f 72-77,448-457
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "597346e91a601a41cb90e37fba0d85edfa455745",
+  "prompts": {},
+  "sessions": {
+    "s_18f1c106805a76": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "87e4db45-66e0-4b27-8e39-a5dbbe1efb9d",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Djalma Araujo <djalma@nossomos.cc>"
+    }
+  }
+}
