@@ -1,0 +1,23 @@
+README.md
+  s_18f1c106805a76::t_37e53900350941 53-61
+scripts/fetch-docs.mjs
+  s_18f1c106805a76::t_46f7eec71e8e06 85-104,211-212,233,290
+src/layouts/DocLayout.astro
+  s_18f1c106805a76::t_280ba1608ae48a 20-22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "683e093f1f65b668f2cdbb0843f52e63ab3dda5f",
+  "prompts": {},
+  "sessions": {
+    "s_18f1c106805a76": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "87e4db45-66e0-4b27-8e39-a5dbbe1efb9d",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Djalma Araujo <djalma@nossomos.cc>"
+    }
+  }
+}
