@@ -17,7 +17,9 @@ const groups = await getNavGroups()
 const { prev, next } = await getPrevNext(entry.id)
 const currentUrl = urlFor(entry)
 const toc = headings.filter((h) => h.depth === 2 || h.depth === 3)
-const editUrl = `https://github.com/mydevmachine/devmachine/blob/main/${entry.data.sourcePath}`
+const editUrl = entry.data.sourcePath.startsWith('https://')
+  ? entry.data.sourcePath
+  : `https://github.com/mydevmachine/devmachine/blob/main/${entry.data.sourcePath}`
 const guide = isGuide(entry)
 const { category, level, needs } = entry.data
 const related = guide ? await getRelatedGuides(entry) : []

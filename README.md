@@ -50,6 +50,15 @@ The old `/examples/…` URLs are small redirect pages
 (`src/pages/examples/`), and `/examples/<guide>.md` still serves the
 Markdown, so links people saved keep working.
 
+### Guides kept in this repository
+
+`guides/` at the root of this repository holds guides about the site's own
+subjects, such as the macOS app. `fetch-docs.mjs` publishes them under
+`/guides/` beside the CLI's, with the same frontmatter and the same link
+rewriting: write links as if the file sat in the CLI's `docs/guides/`
+(`../reference/widget-format.md`). A CLI guide with the same file name wins,
+so a guide can move to the CLI repository without a change here.
+
 ### Packages metadata
 
 `scripts/fetch-packages.mjs` reads every `package.yml` from a
