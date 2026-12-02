@@ -1,0 +1,21 @@
+guides/a-control-panel-home.md
+  s_18f1c106805a76::t_c7751790489a52 1-168
+guides/a-theme-in-your-own-package.md
+  s_18f1c106805a76::t_08157efca82349 1-165
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "36d5eff1bf4dd48c4a703f64981c0cb9c42a823d",
+  "prompts": {},
+  "sessions": {
+    "s_18f1c106805a76": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "87e4db45-66e0-4b27-8e39-a5dbbe1efb9d",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Djalma Araujo <djalma@nossomos.cc>"
+    }
+  }
+}
