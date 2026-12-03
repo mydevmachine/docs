@@ -3,6 +3,11 @@ const base = import.meta.env.BASE_URL
 
 const scenes = [
   {
+    id: 'dashboard',
+    tab: 'Ask for a dashboard',
+    caption: "Ask for a dashboard in plain words and the Operator writes a new Home page for the workspace: load, site, services, logs, pull requests and controls that run once you allow them.",
+  },
+  {
     id: 'home',
     tab: 'Home',
     caption: 'Home: your machines and coding agent usage at a glance. Arrange, resize and add widgets.',
@@ -58,7 +63,7 @@ const scenes = [
     caption: 'Prefer the terminal? Type the same commands yourself: add a machine, add a package, sync.',
   },
 ]
-const mainIds = ['home', 'operator', 'sessions', 'context', 'scheduled', 'quickchat', 'chats', 'ask', 'share', 'publish']
+const mainIds = ['dashboard', 'home', 'operator', 'sessions', 'context', 'scheduled', 'quickchat', 'chats', 'ask', 'share', 'publish']
 const mainScenes = mainIds.map((id) => scenes.find((scene) => scene.id === id)!)
 const moreScenes = scenes.filter((scene) => !mainIds.includes(scene.id))
 const src = (name: string) => `${base}demo/${name}`
