@@ -125,7 +125,7 @@ const allSections: Section[] = [
   {
     id: 'chats',
     title: 'Chats',
-    body: 'Chats sits next to Code and Schedule in the menu at the top of the sidebar, or press ⌘2. Pick Claude or Codex, then a workspace or This Mac, and ask. A chat is read only: it reads your files to answer and never changes them. Coding happens in a session. It runs on your own Claude or Codex login, with no API key, and every chat is kept on your Mac, so an old one opens without a connection.',
+    body: 'Chats sits on the rail at the left edge of the window, with Sessions and Schedule, or press ⌘2. Pick Claude or Codex, then a workspace or This Mac, and ask. A chat is read only: it reads your files to answer and never changes them. Coding happens in a session. It runs on your own Claude or Codex login, with no API key, and every chat is kept on your Mac, so an old one opens without a connection.',
     prompts: [
       'How does the CLI rebuild the session list after a sweep? Point me at the code.',
       'Why does the webhook test fail on acme-api?',
@@ -136,11 +136,6 @@ const allSections: Section[] = [
         name: '26-chats',
         alt: 'The Chats mode: a sidebar of chats grouped by Today, Yesterday and Previous 7 days, some marked acme-api or blog. The open chat, How sessions are rebuilt, runs Claude on main in ~/chats, marked Read only. Claude read two files, was blocked from running a Bash command, and answered with a Go code block.',
         caption: 'A read only chat with Claude on main.',
-      },
-      {
-        name: '28-mode-menu',
-        alt: 'The menu at the top of the sidebar open, with Code ⌘1, Chats ⌘2 (chosen) and Schedule ⌘3.',
-        caption: 'Code, Chats and Schedule, one menu.',
       },
     ],
   },
@@ -508,7 +503,7 @@ const jsonLd = [
     url: `${site}app/`,
     applicationCategory: 'DeveloperApplication',
     operatingSystem: 'macOS 14 or later',
-    softwareVersion: '0.13.1',
+    softwareVersion: '0.14.0',
     downloadUrl: dmg,
   },
 ]
