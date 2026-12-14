@@ -6,21 +6,22 @@ const base = import.meta.env.BASE_URL
 
 const principles = [
   {
-    title: 'Open source CLI',
-    body: 'The CLI and every package are open source. Read them, fork them, change them.',
+    title: 'Your machines, your data',
+    body: 'Your code, your logins and your agents stay on machines you choose: a VPS you rent, a computer you already have, or a virtual machine.',
   },
   {
-    title: 'No lock-in',
-    body: 'Underneath it is ordinary accounts, SSH and git. Stop using devmachine and your machines still work.',
+    title: 'Development built in',
+    body: 'One isolated workspace per project, with its own tools, logins and coding agents, ready to work.',
   },
   {
-    title: 'Extensible via packages',
-    body: 'Add a tool with one package, or write your own.',
+    title: 'Fully customizable',
+    body: 'Everything is an open source package. Add one, change one, or write your own.',
     href: `${base}concepts/packages/`,
   },
   {
-    title: 'Your machines, your data',
-    body: 'A VPS you rent, a computer you already have, or a virtual machine on your own. Up to you.',
+    title: 'Connects to what you use',
+    body: 'Claude Code, Codex, Docker, Tailscale, Cloudflare, Sentry and more, each one package away.',
+    href: `${base}packages/`,
   },
 ]
 
@@ -28,12 +29,12 @@ const steps = [
   {
     icon: 'server',
     title: 'Your machines',
-    body: 'One or more: a VPS you rent, an old laptop or Mac, or a virtual machine on your Mac. devmachine sets them up and locks them down.',
+    body: 'One or many: a VPS you rent, an old laptop or Mac, or a virtual machine on your Mac. One configuration sets them all up, locks them down and connects them.',
   },
   {
     icon: 'workspaces',
     title: 'Workspaces',
-    body: 'Isolate one project or many. Each can have its own tech stack, logins and AI subscription.',
+    body: 'Isolate one project or many. Each can have its own tech stack, logins and AI subscription. Open any of them by name, whichever machine it is on.',
   },
   {
     icon: 'laptop',
@@ -51,7 +52,7 @@ const benefits = [
   { title: 'Locked down from the start', body: 'No passwords, and no workspace runs as root. Safety first.' },
   { title: 'Move to another machine', body: 'Your whole setup is saved and versioned. Point it at a new machine and sync.' },
   { title: 'Build by day, run agents 24/7', body: 'Use it for daily work, or keep agents running around the clock. Full control.' },
-  { title: 'Private until you publish', body: 'Reach apps through a tunnel or Tailscale. Only what you publish is public.' },
+  { title: 'The network, done for you', body: 'A private network between your machines, tunnels, DNS and HTTPS. Only what you publish is public.' },
 ]
 
 const tiers = [
@@ -82,7 +83,7 @@ const appSteps = [
 ]
 
 const description =
-  'devmachine turns a Debian, Ubuntu, Arch Linux or macOS machine into your own coding machine, with one workspace per project. Free and open source.'
+  'Everything you need to run your own datacenter on any Debian, Ubuntu, Arch Linux or macOS machine you own, with a development environment built in. Fully customizable, free and open source.'
 const doc = (path: string, label: string) =>
   `<a class="faq-link" href="${base}${path}">${label} →</a>`
 const faq = [
@@ -210,17 +211,29 @@ const jsonLd = [
 ---
 
 
-<BaseLayout title="devmachine - Code from anywhere." description={description} current="home" jsonLd={jsonLd}>
+<BaseLayout title="devmachine - Be your own datacenter." description={description} current="home" jsonLd={jsonLd}>
   <Hero
-    eyebrow="Your own development shed"
-    headline="Code from anywhere."
-    subline="Any machine you own. An isolated workspace for every project. No lock-in. Free."
+    eyebrow="Your devices, acting as one"
+    headline="Be your own datacenter."
+    subline="Everything you need to run one, on any machine you own, with a development environment built in. Free and open source."
   />
 
   <AppDemo />
 
   <section id="principles" aria-labelledby="principles-title" class="frame pt-4 pb-16">
-    <h2 id="principles-title" class="sr-only">Principles</h2>
+    <p class="text-xs font-mono uppercase tracking-widest text-[var(--muted)] mb-3">Why</p>
+    <h2 id="principles-title" class="text-3xl sm:text-4xl font-light tracking-tight mb-4">Your work should run on machines you control.</h2>
+    <p class="text-[var(--muted)] max-w-2xl mb-4">
+      More of a developer's work now runs on someone else's platform: hosted workspaces, hosted agents, each with
+      its own bill and its own limits. Your code, your logins and what your agents do sit where someone else sets
+      the rules.
+    </p>
+    <p class="text-[var(--muted)] max-w-2xl mb-10">
+      You already have the computers. A VPS, an old laptop, the Mac on your desk: devmachine sets them up, locks
+      them down and connects them into one network that is yours. Everything you need happens there: write code,
+      run agents around the clock, host your sites, schedule tasks. Your own datacenter, without the headache
+      of managing one.
+    </p>
     <div class="grid-cards grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
       {
         principles.map((item) => {
@@ -371,7 +384,7 @@ const jsonLd = [
   <section id="how-it-works" class="dark-section">
     <div class="frame py-20">
       <p class="text-xs font-mono uppercase tracking-widest text-[#9a9a9a] mb-3">02 / How it works</p>
-      <h2 class="text-3xl sm:text-4xl font-light tracking-tight mb-12">Your machines. Many workspaces. Any computer.</h2>
+      <h2 class="text-3xl sm:text-4xl font-light tracking-tight mb-12">Many machines. One setup. Any computer.</h2>
       <ol class="how-steps">
         {
           steps.map((step) => (
@@ -403,7 +416,7 @@ const jsonLd = [
 
   <section id="what-you-get" class="frame pt-20 pb-20">
     <p class="text-xs font-mono uppercase tracking-widest text-[var(--muted)] mb-3">03 / What you get</p>
-    <h2 class="text-3xl sm:text-4xl font-light tracking-tight mb-10">Everything a developer needs.</h2>
+    <h2 class="text-3xl sm:text-4xl font-light tracking-tight mb-10">Everything you need, on your own network.</h2>
     <div class="grid-cards grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
       {
         benefits.map((b) => (

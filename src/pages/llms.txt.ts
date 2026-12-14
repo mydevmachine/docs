@@ -8,7 +8,7 @@ export const GET: APIRoute = async () => {
   const lines = [
     '# devmachine',
     '',
-    '> devmachine turns a VPS into workspaces you develop in: one account per project, each with its own tools, logins and coding agent.',
+    '> devmachine is everything you need to run your own datacenter on any machine you own, with a development environment built in: one workspace per project, each with its own tools, logins and coding agent. Fully customizable through packages.',
     '',
     '## Docs',
     '',
