@@ -1,0 +1,14 @@
+src/pages/app.astro
+  h_4716746d570273 506
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "946e4943dee29e51a8bda6a8b2c7eb81ca4ee3b2",
+  "prompts": {},
+  "humans": {
+    "h_4716746d570273": {
+      "author": "Djalma Araújo <djalma@nossomos.cc>"
+    }
+  }
+}
