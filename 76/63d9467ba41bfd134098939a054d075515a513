@@ -1,0 +1,25 @@
+src/layouts/BaseLayout.astro
+  s_cc5cbcbd105c9a::t_3dfaa3c94aa14b 46
+src/pages/index.astro
+  s_cc5cbcbd105c9a::t_37b63c6a6eeb32 9-10,13-14,17-18,22-24,32,37,55,86,214,216-218,224-236,387,419
+src/pages/llms.txt.ts
+  s_cc5cbcbd105c9a::t_0f944548138b51 11
+src/pages/preview/pipes.astro
+  s_cc5cbcbd105c9a::t_5ec36503859a03 14-16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "7663d9467ba41bfd134098939a054d075515a513",
+  "prompts": {},
+  "sessions": {
+    "s_cc5cbcbd105c9a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8d847a53-feae-423d-aa70-83c0ae5dcdb0",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Djalma Araujo <djalma@nossomos.cc>"
+    }
+  }
+}
