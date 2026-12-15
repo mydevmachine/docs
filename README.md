@@ -26,8 +26,8 @@ own copy of the CLI docs or the packages data.
   "Contributing" link at GitHub instead;
 - reads each page's first `# Heading` as its title;
 - derives sidebar order from `docs/index.md`'s link order, grouped into
-  Getting started, Guides, Concepts, How it works, CLI Reference, and
-  Troubleshooting (the mapping lives in `SECTION_BY_PREFIX` and `sectionFor()`
+  Getting started, Apps, Guides, Concepts, How it works, CLI Reference,
+  and Troubleshooting (the mapping lives in `SECTION_BY_PREFIX` and `sectionFor()`
   in `scripts/fetch-docs.mjs` — see "Adding a new CLI doc page" below);
 - reads the CLI checkout's latest git tag and the workspace default packages
   (parsed out of the CLI's own `internal/config/config.go`) and writes both
@@ -158,9 +158,11 @@ page's raw-Markdown URL (see below).
 A page's sidebar section comes from its path in the CLI repo's `docs/`
 directory, mapped in `scripts/fetch-docs.mjs`:
 
-- `SECTION_BY_PREFIX` maps a path prefix to a section name: `guides/` to
-  Guides, `concepts/` to Concepts, `how-it-works/` to How it works,
-  `reference/` to CLI Reference.
+- `SECTION_BY_PREFIX` maps a path prefix to a section name: `apps/` to
+  Apps, `guides/` to Guides, `concepts/` to Concepts, `how-it-works/` to
+  How it works, `reference/` to CLI Reference.
+- `SECTION_ORDER` in `src/lib/nav.ts` says where each section sits in the
+  sidebar. A new section goes in both lists.
 - `sectionFor()` checks that list first, then a few top-level files
   (`getting-started.md`, `agent-setup.md`, `day-to-day.md`, `upgrade.md`) go
   to Getting started, and `troubleshooting.md` goes to Troubleshooting.

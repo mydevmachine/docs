@@ -33,6 +33,7 @@ function publicPath(relPath) {
 }
 
 const SECTION_BY_PREFIX = [
+  ['apps/', 'Apps'],
   ['guides/', 'Guides'],
   ['concepts/', 'Concepts'],
   ['how-it-works/', 'How it works'],
