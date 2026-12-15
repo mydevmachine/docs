@@ -1,0 +1,23 @@
+README.md
+  s_b7f9e2e780479f::t_5ee26795e031c7 29-30,161-165
+scripts/fetch-docs.mjs
+  s_b7f9e2e780479f::t_903cf5bd3c451f 36
+src/lib/nav.ts
+  s_b7f9e2e780479f::t_6edcf695c5e531 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "40c0093629afc20dab28f7e803d812cdf98d02c1",
+  "prompts": {},
+  "sessions": {
+    "s_b7f9e2e780479f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "07a44eab-1b2c-4d1c-b84c-95d0310ae1e5",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Djalma Araujo <djalma@nossomos.cc>"
+    }
+  }
+}
