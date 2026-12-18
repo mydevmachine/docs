@@ -3,9 +3,12 @@ interface Props {
   eyebrow: string
   headline: string
   subline: string
+  // The home's first heading is the harness; this scene sits lower, under an h2.
+  level?: 'h1' | 'h2'
 }
 
-const { eyebrow, headline, subline } = Astro.props
+const { eyebrow, headline, subline, level = 'h1' } = Astro.props
+const Heading = level
 const base = import.meta.env.BASE_URL
 const restText = 'main · 2 workspaces, 1 agent at work'
 ---
@@ -14,7 +17,7 @@ const restText = 'main · 2 workspaces, 1 agent at work'
   <div class="frame mh-grid">
     <div class="mh-copy">
       <p class="mh-eyebrow">{eyebrow}</p>
-      <h1 id="hero-title" class="mh-title">{headline}</h1>
+      <Heading id="hero-title" class="mh-title">{headline}</Heading>
       <p class="mh-sub">{subline}</p>
       <div class="mh-cta">
         <a class="mh-btn mh-btn-primary" href="https://github.com/mydevmachine/app-releases/releases/latest/download/Devmachine.dmg">
