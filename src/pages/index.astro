@@ -424,43 +424,25 @@ const jsonLd = [
     </div>
   </section>
 
-  <section id="measure-your-needs" class="frame pt-20 pb-4">
-    <p class="text-xs font-mono uppercase tracking-widest text-[var(--muted)] mb-3">05 / Requirements</p>
-    <h2 class="text-3xl sm:text-4xl font-light tracking-tight mb-4">What your machine needs.</h2>
-    <p class="text-[var(--muted)] max-w-2xl mb-10">
-      Any Debian, Ubuntu, Arch Linux or macOS machine works: a VPS you rent, or a Mac or PC you already have. Count the apps
-      and coding agents you run at once, and move up later if it gets slow. A domain and Tailscale are optional:
-      <a href={`${base}what-you-need/`} class="underline underline-offset-2 hover:text-[var(--ink)]">what each one adds →</a>
+
+  <Hero level="h2">
+    <p class="text-xs font-mono uppercase tracking-widest text-[var(--muted)] mb-3">Documentation</p>
+    <h2 id="hero-title" class="text-2xl sm:text-3xl font-light tracking-tight mb-4">Everything is written down.</h2>
+    <p class="text-[var(--muted)] max-w-md mb-8">
+      How each command works, why it works that way, and what to do when something fails.
     </p>
-    <div class="grid-cards grid-cols-1 sm:grid-cols-3">
-      {
-        tiers.map((tier, i) => (
-          <div class:list={['p-6', i === recommendedTier && 'tier-recommended']}>
-            <p class="text-xs font-mono uppercase tracking-widest text-[var(--muted)] mb-4">{tier.label}</p>
-            <p class="text-2xl font-light tracking-tight mb-1">{tier.ram}</p>
-            <p class="text-xs font-mono text-[var(--muted)] mb-3">{tier.cpu} · {tier.disk}</p>
-            <p class="text-sm text-[var(--muted)] leading-relaxed">{tier.body}</p>
-          </div>
-        ))
-      }
-    </div>
-    <p class="text-xs text-[var(--muted)] mt-4">
-      No VPS yet?
-      <a
-        href="https://www.hostinger.com/br?REFERRALCODE=MYDEVMACHINE"
-        target="_blank"
-        rel="noopener sponsored"
-        class="underline underline-offset-2 hover:text-[var(--ink)]"
-      >
-        See the Hostinger deals →<span class="sr-only"> (opens in a new tab)</span>
-      </a>
-    </p>
-  </section>
+    <a
+      href={`${base}getting-started/`}
+      class="inline-block border border-[var(--ink)] px-7 py-3 text-sm font-mono uppercase tracking-wide hover:bg-[var(--ink)] hover:text-[var(--bg)] transition-colors"
+    >
+      Read the documentation →
+    </a>
+  </Hero>
 
   <section id="faq" class="frame pt-20 pb-20">
     <div class="grid grid-cols-1 min-[900px]:grid-cols-[minmax(0,20rem)_1fr] gap-10 min-[900px]:gap-16">
       <div class="min-[900px]:sticky min-[900px]:top-24 min-[900px]:self-start">
-        <p class="text-xs font-mono uppercase tracking-widest text-[var(--muted)] mb-3">06 / FAQ</p>
+        <p class="text-xs font-mono uppercase tracking-widest text-[var(--muted)] mb-3">05 / FAQ</p>
         <h2 class="text-3xl sm:text-4xl font-light tracking-tight mb-4">Questions, answered.</h2>
         <p class="text-[var(--muted)] max-w-sm mb-4">
           Short answers to what people ask before they start.
@@ -491,19 +473,6 @@ const jsonLd = [
     </div>
   </section>
 
-  <Hero level="h2">
-    <p class="text-xs font-mono uppercase tracking-widest text-[var(--muted)] mb-3">Documentation</p>
-    <h2 id="hero-title" class="text-2xl sm:text-3xl font-light tracking-tight mb-4">Everything is written down.</h2>
-    <p class="text-[var(--muted)] max-w-md mb-8">
-      How each command works, why it works that way, and what to do when something fails.
-    </p>
-    <a
-      href={`${base}getting-started/`}
-      class="inline-block border border-[var(--ink)] px-7 py-3 text-sm font-mono uppercase tracking-wide hover:bg-[var(--ink)] hover:text-[var(--bg)] transition-colors"
-    >
-      Read the documentation →
-    </a>
-  </Hero>
 
 </BaseLayout>
 
