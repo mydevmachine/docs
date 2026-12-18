@@ -1,0 +1,511 @@
+---
+// A live mockup of the Devmachine app for the home's hero: plain HTML that a
+// small script animates, scene by scene, so it stays sharp at any size and
+// costs nothing to load. Every name in it is a fixture (acme, globex, umbrella,
+// 198.51.100.x). With reduced motion it shows each scene's final state.
+const tabs = [
+  { id: 'orchestrate', label: 'Orchestrate agents' },
+  { id: 'stay', label: 'Sessions that stay' },
+  { id: 'scheduled', label: 'Scheduled tasks' },
+  { id: 'rebuild', label: 'Rebuild a machine' },
+]
+---
+
+<div class="hm" data-harness-mock>
+  <div class="hm-tabs" role="tablist" aria-label="What the app shows">
+    {
+      tabs.map((t, i) => (
+        <button type="button" role="tab" class="hm-tab" data-scene={t.id} aria-selected={i === 0 ? 'true' : 'false'}>
+          {t.label}
+          <span class="hm-progress" aria-hidden="true" />
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="hm-window" aria-hidden="true">
+    <div class="hm-titlebar">
+      <span class="hm-dots"><i></i><i></i><i></i></span>
+      <span class="hm-apptitle">Devmachine</span>
+    </div>
+    <div class="hm-body">
+      <aside class="hm-side">
+        <p class="hm-side-label">Workspaces</p>
+        <div class="hm-machine" data-machine="vps">
+          <p class="hm-mname"><span class="hm-mdot" data-mdot="vps"></span>vps <em>hetzner · 4 sessions</em></p>
+          <p class="hm-ws">acme</p>
+          <p class="hm-sess" data-sess="pay"><span class="hm-st working"></span>claude — payments</p>
+          <p class="hm-sess" data-sess="land"><span class="hm-st working"></span>codex — landing page</p>
+          <p class="hm-ws">globex</p>
+          <p class="hm-sess" data-sess="mig"><span class="hm-st working"></span>claude — migration</p>
+          <p class="hm-sess"><span class="hm-st idle"></span>dev server</p>
+        </div>
+        <div class="hm-machine">
+          <p class="hm-mname"><span class="hm-mdot"></span>studio <em>Mac mini · 2</em></p>
+          <p class="hm-ws">umbrella</p>
+          <p class="hm-sess"><span class="hm-st working"></span>pi — docs</p>
+          <p class="hm-sess"><span class="hm-st done"></span>opencode — search</p>
+        </div>
+        <div class="hm-machine">
+          <p class="hm-mname"><span class="hm-mdot"></span>office <em>MacBook · 1</em></p>
+          <p class="hm-ws">lab</p>
+          <p class="hm-sess"><span class="hm-st working"></span>codex — tests</p>
+        </div>
+        <div class="hm-side-foot">
+          <span>Home</span><span>All in one <b data-waiting-count>0</b></span><span>Schedule</span>
+        </div>
+      </aside>
+
+      <section class="hm-pane" data-pane="0">
+        <header class="hm-pane-head"><span class="hm-agent" data-head-dot></span><span data-head></span></header>
+        <div class="hm-lines" data-lines></div>
+      </section>
+
+      <section class="hm-pane" data-pane="1">
+        <header class="hm-pane-head"><span class="hm-agent" data-head-dot></span><span data-head></span></header>
+        <div class="hm-lines" data-lines></div>
+      </section>
+
+      <div class="hm-island" data-island>
+        <p class="hm-island-top"><span class="hm-st waiting"></span><b data-island-from></b> is waiting on you</p>
+        <p class="hm-island-q" data-island-q></p>
+        <div class="hm-island-opts" data-island-opts></div>
+      </div>
+    </div>
+    <footer class="hm-status">
+      <span><b data-stat-machines>3</b> machines</span>
+      <span><b data-stat-sessions>7</b> sessions</span>
+      <span data-stat-line>hub: vps, office</span>
+    </footer>
+  </div>
+</div>
+
+<script>
+  type Line = { text: string; cls?: string; type?: boolean; wait?: number }
+  type Pane = { head: string; agent: string; lines: string[] }
+  type Step =
+    | { at: number; pane: 0 | 1; line: Line }
+    | { at: number; island: { from: string; q: string; opts: string[]; pick: number } }
+    | { at: number; islandPick: true }
+    | { at: number; islandHide: true }
+    | { at: number; sess: string; state: string }
+    | { at: number; machine: string; state: string }
+    | { at: number; status: string }
+
+  type Scene = { duration: number; panes: [Pane, Pane]; steps: Step[] }
+
+  const L = (pane: 0 | 1, at: number, text: string, cls?: string, type?: boolean): Step => ({ at, pane, line: { text, cls, type } })
+
+  const SCENES: Record<string, Scene> = {
+    orchestrate: {
+      duration: 11000,
+      panes: [
+        { head: 'acme · vps · claude — payments', agent: 'claude', lines: ['✓ Plan approved · 4 steps', '✓ Reproduced with a fake gateway', '✓ Added an idempotency key'] },
+        { head: 'acme · vps · codex — landing page', agent: 'codex', lines: ['✓ Read the design notes', '✓ Hero copy updated', '● 3 files changed'] },
+      ],
+      steps: [
+        L(0, 200, '> Fix the double charge when the gateway times out', 'u', true),
+        L(1, 600, '> Lazy-load the hero video and cut the bundle', 'u', true),
+        L(0, 1700, '● Reading ChargeService.swift', 'm'),
+        L(1, 2000, '● Editing Hero.tsx', 'm'),
+        L(0, 2500, 'Found it: the retry loop charges again after a timeout.', ''),
+        L(1, 2900, '+ <video preload="none" loading="lazy" />', 'add'),
+        L(0, 3300, '+ try gateway.charge(order, idempotencyKey: order.id)', 'add'),
+        { at: 3800, island: { from: 'globex/claude', q: 'Run the migration on staging first?', opts: ['1  Yes', '2  No, only locally'], pick: 0 } },
+        { at: 3800, sess: 'mig', state: 'waiting' },
+        L(1, 4200, '$ npm run build', 'cmd'),
+        L(0, 4600, '$ swift test --filter Charge', 'cmd'),
+        L(1, 5300, '✓ 412 modules transformed · bundle −38%', 'ok'),
+        { at: 5900, islandPick: true },
+        { at: 6500, islandHide: true },
+        { at: 6500, sess: 'mig', state: 'working' },
+        L(0, 6100, '✓ 6 tests, 0 failures', 'ok'),
+        L(0, 7000, 'Done. Opened PR #128: no second charge on timeout.', ''),
+        { at: 7000, sess: 'pay', state: 'done' },
+        L(1, 7600, '✓ Lighthouse 71 → 96', 'ok'),
+        { at: 8200, sess: 'land', state: 'done' },
+        { at: 8200, status: '7 sessions · 0 waiting · all on your own machines' },
+      ],
+    },
+    stay: {
+      duration: 10000,
+      panes: [
+        { head: 'acme · vps · claude — payments', agent: 'claude', lines: ['17:48  ● Refactoring the retry path', '17:55  ✓ 214 tests pass'] },
+        { head: 'office · lab · codex — tests', agent: 'codex', lines: ['17:40  ● Hunting a flaky test', '17:58  ● Seeded the clock'] },
+      ],
+      steps: [
+        L(0, 200, '18:02  You closed the laptop.', 'm'),
+        L(1, 200, '18:02  You closed the laptop.', 'm'),
+        L(0, 900, '18:02  Still working, on vps.', 'ok'),
+        L(1, 900, '18:02  Still working, on office.', 'ok'),
+        L(0, 2000, '18:40  ● Running the whole suite', 'm'),
+        L(1, 2300, '19:15  ✓ Flaky test fixed: clock injected', 'ok'),
+        L(0, 3400, '21:15  ✓ 1,284 tests pass', 'ok'),
+        L(1, 3800, '20:03  ● Coverage for checkout: 71% → 88%', 'm'),
+        L(0, 4800, '21:16  Opened PR #131 and waited for review.', ''),
+        L(1, 5400, '22:40  Done. Opened PR #64.', ''),
+        L(0, 6600, '08:30  You opened the app: right where it was.', 'u'),
+        L(1, 6600, '08:30  You opened the app: right where it was.', 'u'),
+        { at: 6600, status: 'sessions run on the machine, not in this window' },
+      ],
+    },
+    scheduled: {
+      duration: 10000,
+      panes: [
+        { head: 'Schedule · acme', agent: 'sched', lines: ['TASK                 WHEN             RUNS'] },
+        { head: 'acme · vps · claude — daily briefing', agent: 'claude', lines: [] },
+      ],
+      steps: [
+        L(0, 200, 'Daily briefing       weekdays 07:00   claude', ''),
+        L(0, 500, 'Release notes        Fridays 17:00    codex', ''),
+        L(0, 800, 'Dependency updates   1st of month     claude', ''),
+        L(0, 1100, 'Backup check         every hour       command', ''),
+        L(1, 1600, '07:00  Ran on its own. Your Mac was off.', 'm'),
+        L(1, 2400, '● Reading yesterday’s PRs, issues and Sentry', 'm'),
+        L(1, 3400, '## Today in acme', 'h'),
+        L(1, 3900, '• 3 PRs merged, 1 waiting on you (#131)', ''),
+        L(1, 4400, '• Checkout errors down 92% since the fix', ''),
+        L(1, 4900, '• Stripe SDK 14 is out: worth a look', ''),
+        L(1, 5800, '✓ Sent to your inbox · 41s', 'ok'),
+        L(0, 5800, '✓ Daily briefing ran at 07:00 · ok', 'ok'),
+        { at: 5800, status: 'every run keeps its status and output' },
+      ],
+    },
+    rebuild: {
+      duration: 12000,
+      panes: [
+        { head: 'Operator · this Mac', agent: 'op', lines: ['$ devmachine doctor --machine vps', 'error: vps did not answer on 203.0.113.10', 'The provider wiped it. Ordered a new one.'] },
+        { head: 'umbrella · studio · pi — docs', agent: 'pi', lines: ['● Rewriting the install guide', '✓ 9 pages done'] },
+      ],
+      steps: [
+        { at: 100, machine: 'vps', state: 'down' },
+        { at: 100, status: 'vps is not answering' },
+        L(1, 300, 'Still working on studio: the other machines never noticed.', 'ok'),
+        L(0, 900, '$ devmachine machines replace vps --address 198.51.100.40', 'cmd', true),
+        L(0, 2600, 'trusted the new host key · installed the key · password login off', 'm'),
+        L(0, 3200, 'vps now points at 198.51.100.40. Workspaces, packages and settings unchanged.', ''),
+        L(1, 3400, '✓ docs: 14 pages rewritten', 'ok'),
+        L(0, 4000, '$ devmachine sync --machine vps', 'cmd', true),
+        L(0, 5200, 'packages ████████████████████ 9/9', 'm'),
+        L(0, 6200, 'workspaces acme, globex ████████ 2/2', 'm'),
+        L(0, 7200, '✓ vps is back · 6 min · same as before', 'ok'),
+        { at: 7200, machine: 'vps', state: 'up' },
+        L(0, 7800, '$ devmachine doctor --machine vps', 'cmd'),
+        L(0, 8300, 'missing: devmachine login claude --workspace acme', 'warn'),
+        { at: 8300, status: 'one configuration rebuilds the whole machine' },
+      ],
+    },
+  }
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-harness-mock]')) {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('.hm-tab')]
+    const panes = [...root.querySelectorAll<HTMLElement>('.hm-pane')]
+    const island = root.querySelector<HTMLElement>('[data-island]')!
+    const status = root.querySelector<HTMLElement>('[data-stat-line]')!
+    const waiting = root.querySelector<HTMLElement>('[data-waiting-count]')!
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+    let timers: number[] = []
+    let current = 0
+    let visible = true
+    let auto = true
+
+    const clear = () => { timers.forEach(clearTimeout); timers = [] }
+
+    function reset(scene: Scene) {
+      panes.forEach((p, i) => {
+        p.querySelector('[data-head]')!.textContent = scene.panes[i].head
+        p.querySelector<HTMLElement>('[data-head-dot]')!.dataset.agent = scene.panes[i].agent
+        p.querySelector('[data-lines]')!.replaceChildren()
+        for (const text of scene.panes[i].lines) addLine(i, { text, cls: 'seed' }, true)
+      })
+      island.classList.remove('show', 'picked')
+      root.querySelectorAll<HTMLElement>('[data-sess]').forEach((s) => s.querySelector('.hm-st')!.className = 'hm-st working')
+      root.querySelectorAll<HTMLElement>('[data-mdot]').forEach((d) => d.className = 'hm-mdot')
+      root.querySelector('[data-machine="vps"]')!.classList.remove('down')
+      waiting.textContent = '0'
+      status.textContent = 'hub: vps, office'
+    }
+
+    function addLine(pane: number, line: Line, instant: boolean) {
+      const box = panes[pane].querySelector('[data-lines]')!
+      const el = document.createElement('p')
+      el.className = 'hm-line ' + (line.cls ?? '')
+      box.append(el)
+      while (box.children.length > 11) box.firstElementChild!.remove()
+      if (line.type && !instant) {
+        let i = 0
+        const tick = () => {
+          el.textContent = line.text.slice(0, ++i)
+          if (i < line.text.length) timers.push(window.setTimeout(tick, 18))
+        }
+        tick()
+      } else el.textContent = line.text
+    }
+
+    function apply(step: Step, instant: boolean) {
+      if ('pane' in step) addLine(step.pane, step.line, instant)
+      else if ('island' in step) {
+        island.querySelector('[data-island-from]')!.textContent = step.island.from
+        island.querySelector('[data-island-q]')!.textContent = step.island.q
+        island.querySelector('[data-island-opts]')!.replaceChildren(
+          ...step.island.opts.map((o, i) => {
+            const b = document.createElement('span')
+            b.className = 'hm-opt' + (i === step.island.pick ? ' pick' : '')
+            b.textContent = o
+            return b
+          }),
+        )
+        island.classList.add('show')
+        waiting.textContent = '1'
+      } else if ('islandPick' in step) island.classList.add('picked')
+      else if ('islandHide' in step) { island.classList.remove('show'); waiting.textContent = '0' }
+      else if ('sess' in step) {
+        const s = root.querySelector(`[data-sess="${step.sess}"] .hm-st`)
+        if (s) s.className = 'hm-st ' + step.state
+      } else if ('machine' in step) {
+        const m = root.querySelector(`[data-machine="${step.machine}"]`)!
+        m.classList.toggle('down', step.state === 'down')
+        root.querySelector(`[data-mdot="${step.machine}"]`)!.className = 'hm-mdot ' + step.state
+      } else if ('status' in step) status.textContent = step.status
+    }
+
+    function play(index: number) {
+      clear()
+      current = index
+      const id = tabs[index].dataset.scene!
+      const scene = SCENES[id]
+      tabs.forEach((t, i) => {
+        t.setAttribute('aria-selected', i === index ? 'true' : 'false')
+        const bar = t.querySelector<HTMLElement>('.hm-progress')!
+        bar.style.transition = 'none'
+        bar.style.width = '0%'
+      })
+      reset(scene)
+      const steps = [...scene.steps].sort((a, b) => a.at - b.at)
+      if (reduced) {
+        steps.filter((s) => !('island' in s) || false).forEach((s) => apply(s, true))
+        island.classList.remove('show')
+        return
+      }
+      const bar = tabs[index].querySelector<HTMLElement>('.hm-progress')!
+      requestAnimationFrame(() => {
+        bar.style.transition = `width ${scene.duration}ms linear`
+        bar.style.width = '100%'
+      })
+      for (const s of steps) timers.push(window.setTimeout(() => apply(s, false), s.at))
+      timers.push(window.setTimeout(() => { if (auto && visible) play((index + 1) % tabs.length) }, scene.duration))
+    }
+
+    tabs.forEach((t, i) => t.addEventListener('click', () => { auto = true; play(i) }))
+    new IntersectionObserver(([e]) => {
+      const was = visible
+      visible = e.isIntersecting
+      if (visible && !was) play(current)
+      if (!visible) clear()
+    }, { threshold: 0.2 }).observe(root)
+    play(0)
+  }
+</script>
+
+<style is:global>
+  .hm {
+    --w-bg: #0e1014;
+    --w-side: #13161b;
+    --w-line: #23272f;
+    --w-text: #d8dadf;
+    --w-muted: #7c828c;
+    --w-ok: #3fb950;
+    --w-warn: #d29922;
+    --w-wait: #58a6ff;
+    --w-add: #56d364;
+    --w-claude: #d97757;
+  }
+
+  .hm-tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2px;
+    width: fit-content;
+    margin: 0 auto 18px;
+    padding: 4px;
+    border: 1px solid var(--line);
+    background: var(--card, #fff);
+  }
+
+  .hm-tab {
+    position: relative;
+    padding: 8px 14px;
+    font-size: 14px;
+    color: var(--muted);
+    overflow: hidden;
+  }
+
+  .hm-tab[aria-selected='true'] {
+    color: var(--ink);
+    background: var(--bg);
+  }
+
+  .hm-progress {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 2px;
+    width: 0;
+    background: var(--ink);
+    opacity: 0.6;
+  }
+
+  .hm-tab[aria-selected='false'] .hm-progress { display: none; }
+
+  .hm-window {
+    border-radius: 12px;
+    background: var(--w-bg);
+    color: var(--w-text);
+    border: 1px solid #2a2e36;
+    box-shadow: 0 40px 80px -30px rgb(15 20 26 / 0.45), 0 10px 30px -10px rgb(15 20 26 / 0.25);
+    overflow: hidden;
+    font-size: 13px;
+  }
+
+  .hm-titlebar {
+    position: relative;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    padding: 0 14px;
+    border-bottom: 1px solid var(--w-line);
+    background: var(--w-side);
+  }
+
+  .hm-dots { display: flex; gap: 7px; }
+  .hm-dots i { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; }
+  .hm-dots i:nth-child(2) { background: #febc2e; }
+  .hm-dots i:nth-child(3) { background: #28c840; }
+  .hm-apptitle { position: absolute; left: 50%; transform: translateX(-50%); color: var(--w-muted); font-size: 12px; }
+
+  .hm-body {
+    position: relative;
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr) minmax(0, 1fr);
+    height: 460px;
+  }
+
+  .hm-side {
+    position: relative;
+    background: var(--w-side);
+    border-right: 1px solid var(--w-line);
+    padding: 12px 10px 44px;
+    overflow: hidden;
+  }
+
+  .hm-side-label { margin: 0 0 10px 4px; color: var(--w-muted); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
+  .hm-machine { margin-bottom: 12px; transition: opacity 0.4s; }
+  .hm-machine.down .hm-ws, .hm-machine.down .hm-sess { opacity: 0.35; }
+  .hm-mname { margin: 0 0 4px 4px; font-weight: 600; display: flex; align-items: center; gap: 7px; }
+  .hm-mname em { font-style: normal; font-weight: 400; color: var(--w-muted); font-size: 11.5px; }
+  .hm-mdot { width: 7px; height: 7px; border-radius: 50%; background: var(--w-ok); transition: background 0.3s; }
+  .hm-mdot.down { background: #f85149; box-shadow: 0 0 0 4px rgb(248 81 73 / 0.18); }
+  .hm-ws { margin: 6px 0 2px 18px; color: var(--w-muted); font-size: 11.5px; }
+  .hm-sess { margin: 0; padding: 3px 6px 3px 18px; display: flex; align-items: center; gap: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-radius: 5px; }
+
+  .hm-st { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--w-muted); }
+  .hm-st.working { background: var(--w-warn); animation: hm-pulse 1.4s ease-in-out infinite; }
+  .hm-st.waiting { background: var(--w-wait); box-shadow: 0 0 0 4px rgb(88 166 255 / 0.2); }
+  .hm-st.done { background: var(--w-ok); }
+  .hm-st.idle { background: #4a4f58; }
+  @keyframes hm-pulse { 50% { opacity: 0.35; } }
+
+  .hm-side-foot {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 6px;
+    border-top: 1px solid var(--w-line);
+    color: var(--w-muted);
+    font-size: 11.5px;
+  }
+  .hm-side-foot b { margin-left: 3px; padding: 0 5px; border-radius: 8px; background: var(--w-wait); color: #0e1014; font-weight: 600; }
+
+  .hm-pane { display: flex; flex-direction: column; min-width: 0; border-right: 1px solid var(--w-line); }
+  .hm-pane:last-of-type { border-right: 0; }
+  .hm-pane-head {
+    display: flex; align-items: center; gap: 8px;
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--w-line);
+    color: var(--w-muted);
+    font-size: 12px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .hm-agent { width: 9px; height: 9px; border-radius: 2px; background: var(--w-muted); flex: none; }
+  .hm-agent[data-agent='claude'] { background: var(--w-claude); }
+  .hm-agent[data-agent='codex'] { background: #e6e6e6; }
+  .hm-agent[data-agent='pi'] { background: #a371f7; }
+  .hm-agent[data-agent='op'] { background: var(--w-ok); }
+  .hm-agent[data-agent='sched'] { background: var(--w-wait); }
+
+  .hm-lines {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 7px;
+    padding: 14px 16px 18px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.5px;
+    line-height: 1.45;
+    overflow: hidden;
+  }
+  .hm-line { margin: 0; white-space: pre-wrap; word-break: break-word; animation: hm-in 0.3s ease-out; }
+  .hm-line.u { color: #fff; }
+  .hm-line.m { color: var(--w-muted); }
+  .hm-line.add { color: var(--w-add); }
+  .hm-line.ok { color: var(--w-ok); }
+  .hm-line.warn { color: var(--w-warn); }
+  .hm-line.cmd { color: #e6edf3; }
+  .hm-line.h { color: #fff; font-weight: 600; }
+  .hm-line.seed { color: #5d636c; animation: none; }
+  @keyframes hm-in { from { opacity: 0; transform: translateY(4px); } }
+
+  .hm-island {
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    width: min(380px, 70%);
+    transform: translate(-30%, -140%);
+    opacity: 0;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: #000;
+    border: 1px solid #30353e;
+    box-shadow: 0 20px 40px -12px rgb(0 0 0 / 0.6);
+    transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2), opacity 0.3s;
+  }
+  .hm-island.show { transform: translate(-30%, 0); opacity: 1; }
+  .hm-island-top { margin: 0 0 6px; display: flex; align-items: center; gap: 8px; color: var(--w-muted); font-size: 12px; }
+  .hm-island-top b { color: var(--w-text); font-weight: 600; }
+  .hm-island-q { margin: 0 0 10px; color: #fff; font-size: 13.5px; }
+  .hm-island-opts { display: flex; gap: 8px; }
+  .hm-opt { padding: 5px 10px; border-radius: 7px; border: 1px solid #30353e; color: var(--w-text); font-size: 12px; transition: background 0.2s, color 0.2s; }
+  .hm-island.picked .hm-opt.pick { background: var(--w-wait); border-color: var(--w-wait); color: #0e1014; }
+
+  .hm-status {
+    display: flex; gap: 18px;
+    padding: 7px 14px;
+    border-top: 1px solid var(--w-line);
+    background: var(--w-side);
+    color: var(--w-muted);
+    font-size: 11.5px;
+  }
+  .hm-status b { color: var(--w-text); font-weight: 600; }
+  .hm-status [data-stat-line] { margin-left: auto; }
+
+  @media (max-width: 900px) {
+    .hm-body { grid-template-columns: minmax(0, 1fr); height: 360px; }
+    .hm-side, .hm-pane[data-pane='1'] { display: none; }
+    .hm-island { width: 86%; transform: translate(-50%, -140%); }
+    .hm-island.show { transform: translate(-50%, 0); }
+    .hm-tab { padding: 7px 10px; font-size: 13px; }
+  }
+</style>
