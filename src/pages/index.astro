@@ -5,27 +5,6 @@ import AppShot from '../components/AppShot.astro'
 import HeroVideo from '../components/HeroVideo.astro'
 const base = import.meta.env.BASE_URL
 
-const principles = [
-  {
-    title: 'Your machines, your data',
-    body: 'Your code, your logins and your agents stay on machines you choose: a VPS you rent, a computer you already have, or a virtual machine.',
-  },
-  {
-    title: 'Development built in',
-    body: 'One isolated workspace per project, with its own tools, logins and coding agents, ready to work.',
-  },
-  {
-    title: 'Fully customizable',
-    body: 'Everything is an open source package. Add one, change one, or write your own.',
-    href: `${base}concepts/packages/`,
-  },
-  {
-    title: 'Connects to what you use',
-    body: 'Claude Code, Codex, Docker, Tailscale, Cloudflare, Sentry and more, each one package away.',
-    href: `${base}packages/`,
-  },
-]
-
 const steps = [
   {
     icon: 'server',
@@ -253,7 +232,6 @@ const jsonLd = [
 ]
 ---
 
-
 <BaseLayout title="devmachine - Your agents, orchestrated." description={description} current="home" jsonLd={jsonLd}>
   <section id="harness" class="pt-24 sm:pt-28 pb-20" aria-labelledby="harness-title">
     <div class="frame text-center">
@@ -318,31 +296,6 @@ const jsonLd = [
     </div>
   </section>
 
-
-  <section id="principles" aria-labelledby="principles-title" class="frame pt-4 pb-16">
-    <p class="text-xs font-mono uppercase tracking-widest text-[var(--muted)] mb-3">Why</p>
-    <h2 id="principles-title" class="text-3xl sm:text-4xl font-light tracking-tight mb-4">Your work should run on machines you control.</h2>
-    <p class="text-[var(--muted)] max-w-2xl mb-4">
-      Hosted workspaces and hosted agents keep your code and logins where someone else sets the rules.
-    </p>
-    <p class="text-[var(--muted)] max-w-2xl mb-10">
-      devmachine turns the computers you already have into one network that is yours, ready for your agents.
-    </p>
-    <div class="grid-cards grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-      {
-        principles.map((item) => {
-          const Tag = item.href ? 'a' : 'div'
-          return (
-            <Tag href={item.href} class:list={['block p-6', item.href && 'hover:bg-[var(--card)]']}>
-              <h3 class="text-lg font-light tracking-tight mb-2">{item.title}</h3>
-              <p class="text-sm text-[var(--muted)] leading-relaxed">{item.body}</p>
-            </Tag>
-          )
-        })
-      }
-    </div>
-  </section>
-
   <section id="devmachine-for-mac" class="dark-section">
     <div class="frame pt-24 pb-24">
       <p class="text-xs font-mono uppercase tracking-widest text-[#9a9a9a] mb-3">01 / macOS app</p>
@@ -387,141 +340,9 @@ const jsonLd = [
     </div>
   </section>
 
-  <section id="get-started" class="frame pt-4 pb-20 scroll-mt-20">
-    <p class="text-xs font-mono uppercase tracking-widest text-[var(--muted)] mb-3">02 / Get started</p>
-    <h2 class="text-3xl sm:text-4xl font-light tracking-tight mb-4">Start with the Mac app.</h2>
-    <p class="text-[var(--muted)] max-w-2xl mb-10">
-      Download it and it walks you through the rest. Prefer the terminal? The CLI does everything the app does,
-      on the same configuration, so you can switch any time.
-    </p>
-
-    <div class="grid-cards grid-cols-1 min-[900px]:grid-cols-2">
-      <div id="path-app" class="p-5 sm:p-6 flex flex-col min-w-0">
-        <p class="text-xs font-mono uppercase tracking-widest text-[var(--muted)] mb-2">Recommended · macOS</p>
-        <h3 class="text-2xl font-light tracking-tight mb-5">Start with the app</h3>
-        <ol class="space-y-4 text-sm text-[var(--muted)] leading-relaxed mb-6">
-          {
-            appSteps.map((step, i) => (
-              <li class="flex gap-3">
-                <span class="font-mono text-xs text-[var(--ink)] pt-0.5">{String(i + 1).padStart(2, '0')}</span>
-                <span>
-                  <span class="text-[var(--ink)]">{step.title}</span> {step.body}
-                </span>
-              </li>
-            ))
-          }
-        </ol>
-        <div class="mt-auto">
-          <a
-            href={appDmg}
-            class="inline-block border border-[var(--ink)] px-6 py-3 text-sm font-mono uppercase tracking-wide hover:bg-[var(--ink)] hover:text-[var(--bg)] transition-colors"
-          >
-            Download for macOS
-          </a>
-          <p class="text-sm mt-3">
-            <a href={`${base}app/`} class="underline underline-offset-2 text-[var(--muted)] hover:text-[var(--ink)]">
-              Learn before download →
-            </a>
-          </p>
-          <p class="text-xs text-[var(--muted)] mt-3">macOS 14 Sonoma or later. Or with Homebrew:</p>
-          <p class="text-xs mt-1"><code class="font-mono text-[var(--ink)] break-words">brew install --cask mydevmachine/tap/devmachine-app</code></p>
-        </div>
-      </div>
-
-      <div id="path-cli" class="p-5 sm:p-6 min-w-0">
-        <p class="text-xs font-mono uppercase tracking-widest text-[var(--muted)] mb-2">macOS, Linux or WSL</p>
-        <h3 class="text-2xl font-light tracking-tight mb-5">Prefer the terminal?</h3>
-        <div role="tablist" aria-label="Ways to start with the CLI" class="flex border hairline">
-          <button
-            role="tab"
-            id="tab-yourself"
-            aria-controls="panel-yourself"
-            aria-selected="true"
-            tabindex="0"
-            class="tab-btn flex-1 px-4 py-2 text-sm font-mono uppercase tracking-wide"
-          >
-            Yourself
-          </button>
-          <button
-            role="tab"
-            id="tab-agent"
-            aria-controls="panel-agent"
-            aria-selected="false"
-            tabindex="-1"
-            class="tab-btn flex-1 px-4 py-2 text-sm font-mono uppercase tracking-wide"
-          >
-            With your agent
-          </button>
-        </div>
-
-        <div class="tab-panels">
-          <div role="tabpanel" id="panel-yourself" aria-labelledby="tab-yourself" tabindex="0" class="pt-6">
-            <p class="text-xs uppercase tracking-widest text-[var(--muted)] mb-2">From your computer, run</p>
-            <div class="border hairline bg-[var(--card)] p-4 sm:p-5 relative font-mono text-sm">
-              <div class="flex flex-wrap items-start justify-between gap-4">
-                <code id="install-cmd" class="min-w-0 whitespace-pre-wrap break-words leading-relaxed">{installLines.map((l) => (<span class="block">{l.cmd}{l.comment && <span class="block text-[var(--muted)]">{l.comment}</span>}</span>))}</code>
-                <button
-                  id="install-copy"
-                  type="button"
-                  aria-label="Copy the install commands"
-                  class="text-xs uppercase tracking-wide px-3 py-1 border hairline shrink-0"
-                >
-                  Copy
-                </button>
-              </div>
-            </div>
-            <p class="text-sm mt-3 text-[var(--muted)]">
-              Then make a workspace: <code class="font-mono text-[var(--ink)]">devmachine workspaces new acme && devmachine sync</code>.
-              <a href={`${base}getting-started/`} class="underline underline-offset-2 hover:text-[var(--ink)]">
-                Getting started →
-              </a>
-              <a href={`${base}guides/`} class="underline underline-offset-2 hover:text-[var(--ink)] ml-2">
-                Guides →
-              </a>
-            </p>
-            <p class="text-sm mt-2 text-[var(--muted)]">
-              Or with Homebrew: <code class="font-mono text-[var(--ink)]">brew install mydevmachine/tap/devmachine</code>.
-            </p>
-          </div>
-
-          <div role="tabpanel" id="panel-agent" aria-labelledby="tab-agent" tabindex="-1" class="pt-6" data-inactive>
-            <p class="text-sm text-[var(--muted)] mb-3">
-              Paste this into Claude Code, Codex or Cursor. It asks what it needs and does
-              the rest; you only run <code class="font-mono text-[var(--ink)]">devmachine setup</code> yourself.
-            </p>
-            <div class="border hairline bg-[var(--card)] p-4 sm:p-5 font-mono text-sm">
-              <div class="flex flex-wrap items-center justify-between gap-4">
-                <code id="agent-prompt" class="min-w-0 break-all">Set up devmachine for me: read https://mydevmachine.sh/agent-setup.md and follow it.</code>
-                <button
-                  id="agent-prompt-copy"
-                  type="button"
-                  aria-label="Copy the agent prompt"
-                  class="text-xs uppercase tracking-wide px-3 py-1 border hairline shrink-0"
-                >
-                  Copy
-                </button>
-              </div>
-            </div>
-            <p class="text-sm mt-3">
-              <a href={`${base}agent-setup/`} class="underline underline-offset-2 text-[var(--muted)] hover:text-[var(--ink)]">
-                Read what it will do
-              </a>
-            </p>
-            <p class="text-xs font-mono uppercase tracking-wide text-[var(--muted)] mt-3">
-              For LLMs:
-              <a href={`${base}llms.txt`} class="underline underline-offset-2 hover:text-[var(--ink)]">llms.txt</a>
-              ·
-              <a href={`${base}llms-full.txt`} class="underline underline-offset-2 hover:text-[var(--ink)]">llms-full.txt</a>
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="how-it-works" class="dark-section">
+  <section id="how-it-works">
     <div class="frame py-20">
-      <p class="text-xs font-mono uppercase tracking-widest text-[#9a9a9a] mb-3">03 / How it works</p>
+      <p class="text-xs font-mono uppercase tracking-widest text-[var(--muted)] mb-3">02 / How it works</p>
       <h2 class="text-3xl sm:text-4xl font-light tracking-tight mb-12">Many machines. One setup. Any computer.</h2>
       <ol class="how-steps">
         {
@@ -539,60 +360,21 @@ const jsonLd = [
                 )}
               </span>
               <h3 class="text-xl font-light tracking-tight mb-2">{step.title}</h3>
-              <p class="text-sm text-[#9a9a9a] leading-relaxed">{step.body}</p>
+              <p class="text-sm text-[var(--muted)] leading-relaxed">{step.body}</p>
             </li>
           ))
         }
       </ol>
       <p class="text-sm mt-10">
-        <a href={`${base}concepts/machines-and-workspaces/`} class="underline underline-offset-2 text-[#9a9a9a] hover:text-white">
+        <a href={`${base}concepts/machines-and-workspaces/`} class="underline underline-offset-2 text-[var(--muted)] hover:text-[var(--ink)]">
           How it works →
         </a>
       </p>
     </div>
   </section>
 
-
-  <section id="when-a-machine-dies" class="frame pt-20 pb-20">
-    <p class="text-xs font-mono uppercase tracking-widest text-[var(--muted)] mb-3">04 / When a machine dies</p>
-    <h2 class="text-3xl sm:text-4xl font-light tracking-tight mb-4">Lose a machine, not your setup.</h2>
-    <p class="text-[var(--muted)] max-w-2xl mb-10">
-      Everything a machine runs is written in your configuration: its packages, its workspaces and their tools, the
-      sites it publishes. So a server that dies, or a provider that wipes it, costs you a new server and a few
-      minutes. Your other machines keep working the whole time.
-    </p>
-    <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,18rem)] gap-8 items-start">
-      <div class="border hairline bg-[var(--card)] p-4 sm:p-5 font-mono text-sm">
-        {
-          rebuildSteps.map((step) => (
-            <p class="mb-3 last:mb-0 break-words">
-              <span class="block">{step.cmd}</span>
-              <span class="block text-[var(--muted)]"># {step.note}</span>
-            </p>
-          ))
-        }
-      </div>
-      <dl class="grid grid-cols-3 lg:grid-cols-1 gap-6">
-        {
-          rebuildFacts.map((f) => (
-            <div>
-              <dt class="text-3xl font-light tracking-tight">{f.value}</dt>
-              <dd class="text-sm text-[var(--muted)]">{f.label}</dd>
-            </div>
-          ))
-        }
-      </dl>
-    </div>
-    <p class="text-xs text-[var(--muted)] mt-4">Measured rebuilding a copy of a real VPS: nine machine packages, two workspaces.</p>
-    <p class="text-sm mt-6">
-      <a href={`${base}guides/when-a-machine-dies/`} class="underline underline-offset-2 hover:text-[var(--ink)]">When a machine dies →</a>
-      <a href={`${base}what-you-need/`} class="underline underline-offset-2 hover:text-[var(--ink)] ml-4">What you need →</a>
-    </p>
-  </section>
-
-
   <section id="what-you-get" class="frame pt-20 pb-20">
-    <p class="text-xs font-mono uppercase tracking-widest text-[var(--muted)] mb-3">05 / What you get</p>
+    <p class="text-xs font-mono uppercase tracking-widest text-[var(--muted)] mb-3">03 / What you get</p>
     <h2 class="text-3xl sm:text-4xl font-light tracking-tight mb-10">Everything you need, on your own network.</h2>
     <div class="grid-cards grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
       {
@@ -608,10 +390,10 @@ const jsonLd = [
 
   <section id="build-on-it" class="dark-section">
     <div class="frame pt-24 pb-24">
-      <p class="text-xs font-mono uppercase tracking-widest text-[#9a9a9a] mb-3">06 / Build on it</p>
+      <p class="text-xs font-mono uppercase tracking-widest text-[#9a9a9a] mb-3">04 / Build on it</p>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
         <div>
-          <h2 class="text-3xl sm:text-4xl font-light tracking-tight mb-4">Your harness, your way.</h2>
+          <h2 class="text-3xl sm:text-4xl font-light tracking-tight mb-4">CLI, API, Desktop, your way.</h2>
           <p class="text-[#9a9a9a] max-w-lg mb-4">
             The Mac app is one way in. Your workspaces answer a short HTTP API inside your tailnet: list the sessions,
             start one, type into it, read its screen. Every CLI command also prints JSON. Build the harness you want on
@@ -643,7 +425,7 @@ const jsonLd = [
   </section>
 
   <section id="measure-your-needs" class="frame pt-20 pb-4">
-    <p class="text-xs font-mono uppercase tracking-widest text-[var(--muted)] mb-3">07 / Requirements</p>
+    <p class="text-xs font-mono uppercase tracking-widest text-[var(--muted)] mb-3">05 / Requirements</p>
     <h2 class="text-3xl sm:text-4xl font-light tracking-tight mb-4">What your machine needs.</h2>
     <p class="text-[var(--muted)] max-w-2xl mb-10">
       Any Debian, Ubuntu, Arch Linux or macOS machine works: a VPS you rent, or a Mac or PC you already have. Count the apps
@@ -678,7 +460,7 @@ const jsonLd = [
   <section id="faq" class="frame pt-20 pb-20">
     <div class="grid grid-cols-1 min-[900px]:grid-cols-[minmax(0,20rem)_1fr] gap-10 min-[900px]:gap-16">
       <div class="min-[900px]:sticky min-[900px]:top-24 min-[900px]:self-start">
-        <p class="text-xs font-mono uppercase tracking-widest text-[var(--muted)] mb-3">08 / FAQ</p>
+        <p class="text-xs font-mono uppercase tracking-widest text-[var(--muted)] mb-3">06 / FAQ</p>
         <h2 class="text-3xl sm:text-4xl font-light tracking-tight mb-4">Questions, answered.</h2>
         <p class="text-[var(--muted)] max-w-sm mb-4">
           Short answers to what people ask before they start.
@@ -723,55 +505,6 @@ const jsonLd = [
     </a>
   </Hero>
 
-  <script is:inline>
-    ;(() => {
-      const tabs = Array.from(document.querySelectorAll('#get-started [role="tab"]'))
-      if (!tabs.length) return
-
-      function selectTab(tab, focus) {
-        for (const t of tabs) {
-          const selected = t === tab
-          t.setAttribute('aria-selected', String(selected))
-          t.tabIndex = selected ? 0 : -1
-          const panel = document.getElementById(t.getAttribute('aria-controls'))
-          if (!panel) continue
-          panel.toggleAttribute('data-inactive', !selected)
-          panel.tabIndex = selected ? 0 : -1
-        }
-        if (focus) tab.focus()
-      }
-
-      tabs.forEach((tab, i) => {
-        tab.addEventListener('click', () => selectTab(tab, false))
-        tab.addEventListener('keydown', (e) => {
-          const targets = {
-            ArrowRight: tabs[(i + 1) % tabs.length],
-            ArrowLeft: tabs[(i - 1 + tabs.length) % tabs.length],
-            Home: tabs[0],
-            End: tabs[tabs.length - 1],
-          }
-          const next = targets[e.key]
-          if (!next) return
-          e.preventDefault()
-          selectTab(next, true)
-        })
-      })
-    })()
-
-    document.getElementById('install-copy')?.addEventListener('click', (e) => {
-      window.copyWithFeedback(
-        e.currentTarget,
-        'curl -fsSL https://mydevmachine.sh/install.sh | sh\ndevmachine setup\ndevmachine skills add',
-      )
-    })
-
-    document.getElementById('agent-prompt-copy')?.addEventListener('click', (e) => {
-      window.copyWithFeedback(
-        e.currentTarget,
-        'Set up devmachine for me: read https://mydevmachine.sh/agent-setup.md and follow it.',
-      )
-    })
-  </script>
 </BaseLayout>
 
 <style>
@@ -798,8 +531,8 @@ const jsonLd = [
     width: 3.5rem;
     height: 3.5rem;
     margin-bottom: 1.25rem;
-    border: 1px solid var(--dark-line);
-    color: #5aa9e6;
+    border: 1px solid var(--line);
+    color: var(--ink);
   }
 
   @media (min-width: 900px) {
@@ -809,7 +542,7 @@ const jsonLd = [
       top: 1.75rem;
       left: 4.5rem;
       right: -3rem;
-      border-top: 1px dashed var(--dark-line);
+      border-top: 1px dashed var(--line);
     }
   }
 
