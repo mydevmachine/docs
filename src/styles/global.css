@@ -981,3 +981,11 @@ body {
   color: inherit;
   opacity: 0.8;
 }
+
+.harness-title {
+  margin: 0;
+  font-size: clamp(44px, 5.4vw, 72px);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}

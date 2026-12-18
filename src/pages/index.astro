@@ -56,6 +56,20 @@ const benefits = [
   { title: 'The network, done for you', body: 'A private network between your machines, tunnels, DNS and HTTPS. Only what you publish is public.' },
 ]
 
+const layers = [
+  { layer: 'Machines', title: 'Every computer you own, as one', body: 'A VPS, an old laptop, the Mac on your desk, a VM: set up, locked down and connected. Rebuilt from your configuration when one dies.' },
+  { layer: 'Workspaces', title: 'One sandbox per project', body: 'Each project is its own account, with its own tools, logins and agent subscription. Projects never see each other.' },
+  { layer: 'Sessions', title: 'Agents that keep going', body: 'Sessions live on the machine, not in your window. Close the laptop and they keep working; scheduled tasks run with your Mac off.' },
+  { layer: 'You', title: 'One place to steer them', body: 'The Mac app, your phone, a terminal or your own app on the API. Every question your agents wait on, in one list.' },
+]
+const contrast = [
+  { topic: 'Close the laptop', laptop: 'The agents stop', ours: 'They keep working on the machine' },
+  { topic: 'Logins and tokens', laptop: 'Every project shares yours', ours: 'Each workspace has its own' },
+  { topic: 'Where agents run', laptop: 'One computer', ours: 'Any machine you own, side by side' },
+  { topic: 'Work while you sleep', laptop: 'Not without your Mac on', ours: 'Scheduled tasks, 24/7' },
+  { topic: 'A machine dies', laptop: 'Rebuild it by hand', ours: 'One command and a sync' },
+]
+
 const rebuildSteps = [
   { cmd: 'devmachine machines replace main --address 198.51.100.40', note: 'a new server takes the old one\'s name' },
   { cmd: 'devmachine sync --machine main', note: 'packages, workspaces, sites: back as they were' },
@@ -240,12 +254,66 @@ const jsonLd = [
 ---
 
 
-<BaseLayout title="devmachine - Your machines, ready for your agents." description={description} current="home" jsonLd={jsonLd}>
-  <Hero
-    eyebrow="Be your own datacenter"
-    headline="Your machines, ready for your agents."
-    subline="Turn any server or computer you own into a place where every project has its own workspace and coding agents. One configuration builds it, and builds it again the day a machine dies. Free and open source."
-  />
+<BaseLayout title="devmachine - Your agents, orchestrated." description={description} current="home" jsonLd={jsonLd}>
+  <section id="harness" class="frame pt-24 sm:pt-20 pb-16" aria-labelledby="harness-title">
+    <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-10 items-center">
+      <div>
+        <p class="text-xs font-mono uppercase tracking-widest text-[var(--muted)] mb-5">The harness for your coding agents</p>
+        <h1 id="harness-title" class="harness-title">Your agents, orchestrated.</h1>
+        <p class="text-lg text-[var(--muted)] leading-relaxed mt-6 max-w-[34ch]">
+          Claude Code, Codex and any agent you like, each project in its own workspace, across your VPS, your Mac
+          and every machine you own. Steered from one window. Free and open source.
+        </p>
+        <div class="flex flex-wrap gap-3 mt-8">
+          <a href={appDmg} class="inline-flex items-center gap-2 bg-[var(--ink)] text-[var(--bg)] border border-[var(--ink)] px-6 py-3 text-sm font-mono uppercase tracking-wide hover:opacity-90">Download for Mac →</a>
+          <a href={`${base}#get-started`} class="inline-block border hairline px-6 py-3 text-sm font-mono uppercase tracking-wide hover:bg-[var(--card)]">Get started</a>
+        </div>
+      </div>
+      <AppShot shot={{ name: '01-sessions', alt: 'Four sessions of the acme workspace in a grid: Claude Code, Codex, tests and a dev server.' }} eager />
+    </div>
+  </section>
+
+  <section id="orchestration" class="frame pt-4 pb-20" aria-labelledby="orchestration-title">
+    <p class="text-xs font-mono uppercase tracking-widest text-[var(--muted)] mb-3">What we orchestrate</p>
+    <h2 id="orchestration-title" class="text-3xl sm:text-4xl font-light tracking-tight mb-4">Not just agents. Everything they run on.</h2>
+    <p class="text-[var(--muted)] max-w-2xl mb-10">
+      Most agent tools run agents in folders on one laptop: close the lid and they stop, and every project shares
+      your logins. devmachine orchestrates the whole stack under them, from the machine up.
+    </p>
+    <ol class="grid-cards grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        layers.map((l, i) => (
+          <li class="p-6">
+            <p class="text-xs font-mono uppercase tracking-widest text-[var(--muted)] mb-3">{String(i + 1).padStart(2, '0')} · {l.layer}</p>
+            <h3 class="text-lg font-light tracking-tight mb-2">{l.title}</h3>
+            <p class="text-sm text-[var(--muted)] leading-relaxed">{l.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+    <div class="border hairline mt-10 overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="text-left text-xs font-mono uppercase tracking-widest text-[var(--muted)]">
+            <th class="p-4 font-normal"></th>
+            <th class="p-4 font-normal">Agents on your laptop</th>
+            <th class="p-4 font-normal text-[var(--ink)]">With devmachine</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            contrast.map((c) => (
+              <tr class="border-t hairline">
+                <td class="p-4 text-[var(--muted)]">{c.topic}</td>
+                <td class="p-4 text-[var(--muted)]">{c.laptop}</td>
+                <td class="p-4">{c.ours}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
 
   <AppDemo />
 
@@ -304,7 +372,6 @@ const jsonLd = [
           </p>
         </div>
       </div>
-      <div class="mt-12"><AppShot shot={{ name: '01-sessions', alt: 'Four sessions of the acme workspace in a grid: Claude Code, Codex, tests and a dev server.' }} /></div>
       <div class="grid-cards grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 mt-12">
         {
           macNew.map((item) => (
@@ -639,6 +706,13 @@ const jsonLd = [
       </div>
     </div>
   </section>
+
+  <Hero
+    level="h2"
+    eyebrow="Be your own datacenter"
+    headline="Your devices, acting as one."
+    subline="A VPS, an old laptop, the Mac on your desk: one configuration sets them up, locks them down and connects them into one network that is yours."
+  />
 
   <section id="read-the-docs" class="frame pt-20 pb-28 text-center">
     <p class="text-xs font-mono uppercase tracking-widest text-[var(--muted)] mb-3">09 / Documentation</p>
