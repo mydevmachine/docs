@@ -50,9 +50,26 @@ const benefits = [
   { title: 'Flexible at the core', body: 'Install from existing packages or create your own. Keep it private or share it.' },
   { title: 'Put your site online', body: 'Your app at app.example.com, with HTTPS, in one command. No server setup.' },
   { title: 'Locked down from the start', body: 'No passwords, and no workspace runs as root. Safety first.' },
-  { title: 'Move to another machine', body: 'Your whole setup is saved and versioned. Point it at a new machine and sync.' },
+  { title: 'Rebuild any machine', body: 'Your whole setup is saved and versioned. A dead server is a new one and one command.' },
   { title: 'Build by day, run agents 24/7', body: 'Use it for daily work, or keep agents running around the clock. Full control.' },
   { title: 'The network, done for you', body: 'A private network between your machines, tunnels, DNS and HTTPS. Only what you publish is public.' },
+]
+
+const rebuildSteps = [
+  { cmd: 'devmachine machines replace main --address 198.51.100.40', note: 'a new server takes the old one\'s name' },
+  { cmd: 'devmachine sync --machine main', note: 'packages, workspaces, sites: back as they were' },
+  { cmd: 'devmachine doctor --machine main', note: 'lists the logins only you can redo' },
+]
+const rebuildFacts = [
+  { value: '24 s', label: 'to take over the new server' },
+  { value: '6 min', label: 'to sync a full VPS back' },
+  { value: '0', label: 'workspaces lost on your other machines' },
+]
+const buildIdeas = [
+  { title: 'A phone app', body: 'See which agents wait for you, read what they ask, answer from anywhere.', href: `${base}guides/build-on-devmachine-remote/#1-a-phone-app` },
+  { title: 'A page of your own', body: 'Only the sessions you care about, a button per chore, the last lines of each agent.', href: `${base}guides/build-on-devmachine-remote/#2-a-page-of-your-own` },
+  { title: 'An agent that hands out work', body: 'One agent starts sessions in your workspaces and checks on them.', href: `${base}guides/build-on-devmachine-remote/` },
+  { title: 'Scripts and widgets', body: 'Every command speaks JSON, so a script, a shortcut or a widget reads the same data the app does.', href: `${base}reference/commands/` },
 ]
 
 const tiers = [
@@ -83,7 +100,7 @@ const appSteps = [
 ]
 
 const description =
-  'Everything you need to run your own datacenter on any Debian, Ubuntu, Arch Linux or macOS machine you own, with a development environment built in. Fully customizable, free and open source.'
+  'Turn any Debian, Ubuntu, Arch Linux or macOS machine you own into isolated workspaces for your projects and coding agents, built from one configuration that rebuilds any machine in minutes. Use it from the Mac app, the CLI, or your own app on its API. Free and open source.'
 const doc = (path: string, label: string) =>
   `<a class="faq-link" href="${base}${path}">${label} →</a>`
 const faq = [
@@ -91,6 +108,16 @@ const faq = [
     q: 'Does it log in as root with a password?',
     a: `Only once. <code>setup</code> uses the root password your provider gave you to install a key that only you have, checks that the key works, and then turns password logins off. From then on the server only accepts that key. It also checks the server's fingerprint first, so you know you reached your own server.`,
     link: doc('how-it-works/trust-bootstrap/', 'How setup locks the server'),
+  },
+  {
+    q: 'If my VPS goes down, how do I keep working?',
+    a: `Your other machines are not touched: their workspaces keep running, and <code>devmachine ssh</code> still reaches them. To carry on with a project from the dead one, give its workspace another machine (<code>devmachine workspaces edit acme --machine studio</code>) and sync it. To get the server back, order a new one and run <code>devmachine machines replace main --address &lt;new address&gt;</code>, then <code>devmachine sync</code>: it comes back with every package, workspace and site, and <code>devmachine doctor</code> lists the logins to redo. If the VPS also ran your hub, run a second hub on another computer you own, like a Mac at home or at the office: every sentinel stays connected to each hub, so the other one keeps answering. With no hub at all, everything falls back to SSH.`,
+    link: doc('guides/when-a-machine-dies/', 'When a machine dies'),
+  },
+  {
+    q: 'Do I need Tailscale?',
+    a: `No. Setting up machines, workspaces, agents, sessions, publishing and rebuilding all go over plain SSH. A private network (Tailscale, Headscale, WireGuard, your LAN) helps when a machine has no public address, like a Mac behind your office router. Tailscale itself is needed only for the pieces that must never face the internet: the hub, Devmachine Remote and the <code>connectors</code> package, which answer inside your tailnet and nowhere else.`,
+    link: doc('what-you-need/', 'What you need'),
   },
   {
     q: 'What is a workspace, and why use one?',
@@ -211,11 +238,11 @@ const jsonLd = [
 ---
 
 
-<BaseLayout title="devmachine - Be your own datacenter." description={description} current="home" jsonLd={jsonLd}>
+<BaseLayout title="devmachine - Your machines, ready for your agents." description={description} current="home" jsonLd={jsonLd}>
   <Hero
-    eyebrow="Your devices, acting as one"
-    headline="Be your own datacenter."
-    subline="Everything you need to run one, on any machine you own, with a development environment built in. Free and open source."
+    eyebrow="Be your own datacenter"
+    headline="Your machines, ready for your agents."
+    subline="Turn any server or computer you own into a place where every project has its own workspace and coding agents. One configuration builds it, and builds it again the day a machine dies. Free and open source."
   />
 
   <AppDemo />
@@ -232,7 +259,8 @@ const jsonLd = [
       You already have the computers. A VPS, an old laptop, the Mac on your desk: devmachine sets them up, locks
       them down and connects them into one network that is yours. Everything you need happens there: write code,
       run agents around the clock, host your sites, schedule tasks. Your own datacenter, without the headache
-      of managing one.
+      of managing one, and a harness for your agents that you can shape: the Mac app, the CLI, or your own app on
+      its API.
     </p>
     <div class="grid-cards grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
       {
@@ -414,19 +442,42 @@ const jsonLd = [
     </div>
   </section>
 
-  <section id="what-you-get" class="frame pt-20 pb-20">
-    <p class="text-xs font-mono uppercase tracking-widest text-[var(--muted)] mb-3">03 / What you get</p>
-    <h2 class="text-3xl sm:text-4xl font-light tracking-tight mb-10">Everything you need, on your own network.</h2>
-    <div class="grid-cards grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-      {
-        benefits.map((b) => (
-          <div class="p-6">
-            <h3 class="text-lg font-light tracking-tight mb-1">{b.title}</h3>
-            <p class="text-sm text-[var(--muted)] leading-relaxed">{b.body}</p>
-          </div>
-        ))
-      }
+
+  <section id="when-a-machine-dies" class="frame pt-20 pb-20">
+    <p class="text-xs font-mono uppercase tracking-widest text-[var(--muted)] mb-3">03 / When a machine dies</p>
+    <h2 class="text-3xl sm:text-4xl font-light tracking-tight mb-4">Lose a machine, not your setup.</h2>
+    <p class="text-[var(--muted)] max-w-2xl mb-10">
+      Everything a machine runs is written in your configuration: its packages, its workspaces and their tools, the
+      sites it publishes. So a server that dies, or a provider that wipes it, costs you a new server and a few
+      minutes. Your other machines keep working the whole time.
+    </p>
+    <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,18rem)] gap-8 items-start">
+      <div class="border hairline bg-[var(--card)] p-4 sm:p-5 font-mono text-sm">
+        {
+          rebuildSteps.map((step) => (
+            <p class="mb-3 last:mb-0 break-words">
+              <span class="block">{step.cmd}</span>
+              <span class="block text-[var(--muted)]"># {step.note}</span>
+            </p>
+          ))
+        }
+      </div>
+      <dl class="grid grid-cols-3 lg:grid-cols-1 gap-6">
+        {
+          rebuildFacts.map((f) => (
+            <div>
+              <dt class="text-3xl font-light tracking-tight">{f.value}</dt>
+              <dd class="text-sm text-[var(--muted)]">{f.label}</dd>
+            </div>
+          ))
+        }
+      </dl>
     </div>
+    <p class="text-xs text-[var(--muted)] mt-4">Measured rebuilding a copy of a real VPS: nine machine packages, two workspaces.</p>
+    <p class="text-sm mt-6">
+      <a href={`${base}guides/when-a-machine-dies/`} class="underline underline-offset-2 hover:text-[var(--ink)]">When a machine dies →</a>
+      <a href={`${base}what-you-need/`} class="underline underline-offset-2 hover:text-[var(--ink)] ml-4">What you need →</a>
+    </p>
   </section>
 
   <section id="devmachine-for-mac" class="dark-section">
@@ -476,12 +527,64 @@ const jsonLd = [
     </div>
   </section>
 
+  <section id="what-you-get" class="frame pt-20 pb-20">
+    <p class="text-xs font-mono uppercase tracking-widest text-[var(--muted)] mb-3">05 / What you get</p>
+    <h2 class="text-3xl sm:text-4xl font-light tracking-tight mb-10">Everything you need, on your own network.</h2>
+    <div class="grid-cards grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        benefits.map((b) => (
+          <div class="p-6">
+            <h3 class="text-lg font-light tracking-tight mb-1">{b.title}</h3>
+            <p class="text-sm text-[var(--muted)] leading-relaxed">{b.body}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section id="build-on-it" class="dark-section">
+    <div class="frame pt-24 pb-24">
+      <p class="text-xs font-mono uppercase tracking-widest text-[#9a9a9a] mb-3">06 / Build on it</p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
+        <div>
+          <h2 class="text-3xl sm:text-4xl font-light tracking-tight mb-4">Your harness, your way.</h2>
+          <p class="text-[#9a9a9a] max-w-lg mb-4">
+            The Mac app is one way in. Your workspaces answer a short HTTP API inside your tailnet: list the sessions,
+            start one, type into it, read its screen. Every CLI command also prints JSON. Build the harness you want on
+            top: a phone app, a dashboard, an agent that runs other agents.
+          </p>
+          <p class="text-sm">
+            <a href={`${base}guides/build-on-devmachine-remote/`} class="underline underline-offset-2 text-[#9a9a9a] hover:text-white">What to build →</a>
+            <a href={`${base}reference/remote-api/`} class="underline underline-offset-2 text-[#9a9a9a] hover:text-white ml-4">The API →</a>
+          </p>
+        </div>
+        <div class="border border-white/20 p-4 sm:p-5 font-mono text-sm min-w-0">
+          <p class="text-[#9a9a9a] mb-2"># which agents are waiting for you?</p>
+          <p class="break-words">curl -H "Authorization: Bearer $TOKEN" $REMOTE/v1/sessions</p>
+          <p class="text-[#9a9a9a] mt-4 mb-2"># answer one</p>
+          <p class="break-words">curl -X POST -d '&#123;"text": "yes"&#125;' $REMOTE/v1/workspaces/acme/sessions/checkout/input</p>
+        </div>
+      </div>
+      <div class="grid-cards grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 mt-12">
+        {
+          buildIdeas.map((item) => (
+            <a href={item.href} class="block p-5 hover:bg-white/5 min-w-0">
+              <h3 class="text-lg font-light tracking-tight mb-2">{item.title}</h3>
+              <p class="text-sm text-[#9a9a9a] leading-relaxed">{item.body}</p>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
   <section id="measure-your-needs" class="frame pt-20 pb-4">
-    <p class="text-xs font-mono uppercase tracking-widest text-[var(--muted)] mb-3">05 / Requirements</p>
+    <p class="text-xs font-mono uppercase tracking-widest text-[var(--muted)] mb-3">07 / Requirements</p>
     <h2 class="text-3xl sm:text-4xl font-light tracking-tight mb-4">What your machine needs.</h2>
     <p class="text-[var(--muted)] max-w-2xl mb-10">
       Any Debian, Ubuntu, Arch Linux or macOS machine works: a VPS you rent, or a Mac or PC you already have. Count the apps
-      and coding agents you run at once, and move up later if it gets slow.
+      and coding agents you run at once, and move up later if it gets slow. A domain and Tailscale are optional:
+      <a href={`${base}what-you-need/`} class="underline underline-offset-2 hover:text-[var(--ink)]">what each one adds →</a>
     </p>
     <div class="grid-cards grid-cols-1 sm:grid-cols-3">
       {
@@ -511,7 +614,7 @@ const jsonLd = [
   <section id="faq" class="frame pt-20 pb-20">
     <div class="grid grid-cols-1 min-[900px]:grid-cols-[minmax(0,20rem)_1fr] gap-10 min-[900px]:gap-16">
       <div class="min-[900px]:sticky min-[900px]:top-24 min-[900px]:self-start">
-        <p class="text-xs font-mono uppercase tracking-widest text-[var(--muted)] mb-3">06 / FAQ</p>
+        <p class="text-xs font-mono uppercase tracking-widest text-[var(--muted)] mb-3">08 / FAQ</p>
         <h2 class="text-3xl sm:text-4xl font-light tracking-tight mb-4">Questions, answered.</h2>
         <p class="text-[var(--muted)] max-w-sm mb-4">
           Short answers to what people ask before they start.
@@ -543,7 +646,7 @@ const jsonLd = [
   </section>
 
   <section id="read-the-docs" class="frame pt-20 pb-28 text-center">
-    <p class="text-xs font-mono uppercase tracking-widest text-[var(--muted)] mb-3">07 / Documentation</p>
+    <p class="text-xs font-mono uppercase tracking-widest text-[var(--muted)] mb-3">09 / Documentation</p>
     <h2 class="text-3xl sm:text-5xl font-light tracking-tight mb-5">Everything is written down.</h2>
     <p class="text-[var(--muted)] max-w-xl mx-auto mb-10">
       How each command works, why it works that way, and what to do when something fails.
