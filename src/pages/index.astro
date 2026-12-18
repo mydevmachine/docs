@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro'
 import Hero from '../components/Hero.astro'
 import AppDemo from '../components/AppDemo.astro'
+import AppShot from '../components/AppShot.astro'
 const base = import.meta.env.BASE_URL
 
 const principles = [
@@ -86,12 +87,13 @@ const installLines = [
 ]
 
 const appDmg = 'https://github.com/mydevmachine/app-releases/releases/latest/download/Devmachine.dmg'
-const macFeatures = ['Guided setup', 'Operator session', 'Sessions side by side', 'Scheduled tasks', 'Chats with Claude or Codex', 'All machines at a glance']
 const macNew = [
-  { title: 'All in one', body: 'One page for everything your coding agents ask. Answer from the page, or from an island over any app.', href: `${base}app/#all-in-one` },
-  { title: 'A control panel', body: 'Several Homes, and Home in its own window on a second display.', href: `${base}app/#own-window` },
-  { title: 'Widgets you press', body: 'Buttons, toggles and sliders over your own commands, beside stat cards, uptime bars and your agents.', href: `${base}app/#control-widgets` },
-  { title: 'Themes', body: 'Three built in. Carry your own in a package: one YAML file of colours.', href: `${base}app/#themes` },
+  { title: 'Setup, guided', body: 'No server yet? It makes a virtual machine on your Mac. Every command and log in view.', href: `${base}app/#setup` },
+  { title: 'Sessions that stay', body: 'Claude Code, Codex and terminals side by side. Quit or update the app: they keep running.', href: `${base}app/#sessions` },
+  { title: 'Everything your agents ask', body: 'One page for every question your agents wait on. Answer there, or from an island over any app.', href: `${base}app/#all-in-one` },
+  { title: 'Scheduled tasks', body: 'A prompt or a command, every morning or every Monday, with your Mac off.', href: `${base}app/#scheduled` },
+  { title: 'Quick chat', body: 'Press ⌃⌥Space over any app and ask Claude or Codex, on your own subscription.', href: `${base}app/#quick-chat` },
+  { title: 'A Home of your own', body: 'Widgets, buttons and dashboards over your machines, themes included.', href: `${base}app/#home` },
 ]
 const appSteps = [
   { title: 'Download Devmachine for Mac.', body: 'Drag it to Applications and open it.' },
@@ -251,16 +253,10 @@ const jsonLd = [
     <p class="text-xs font-mono uppercase tracking-widest text-[var(--muted)] mb-3">Why</p>
     <h2 id="principles-title" class="text-3xl sm:text-4xl font-light tracking-tight mb-4">Your work should run on machines you control.</h2>
     <p class="text-[var(--muted)] max-w-2xl mb-4">
-      More of a developer's work now runs on someone else's platform: hosted workspaces, hosted agents, each with
-      its own bill and its own limits. Your code, your logins and what your agents do sit where someone else sets
-      the rules.
+      Hosted workspaces and hosted agents keep your code and logins where someone else sets the rules.
     </p>
     <p class="text-[var(--muted)] max-w-2xl mb-10">
-      You already have the computers. A VPS, an old laptop, the Mac on your desk: devmachine sets them up, locks
-      them down and connects them into one network that is yours. Everything you need happens there: write code,
-      run agents around the clock, host your sites, schedule tasks. Your own datacenter, without the headache
-      of managing one, and a harness for your agents that you can shape: the Mac app, the CLI, or your own app on
-      its API.
+      devmachine turns the computers you already have into one network that is yours, ready for your agents.
     </p>
     <div class="grid-cards grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
       {
@@ -277,17 +273,62 @@ const jsonLd = [
     </div>
   </section>
 
+  <section id="devmachine-for-mac" class="dark-section">
+    <div class="frame pt-24 pb-24">
+      <p class="text-xs font-mono uppercase tracking-widest text-[#9a9a9a] mb-3">01 / macOS app</p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
+        <div>
+          <h2 class="text-3xl sm:text-4xl font-light tracking-tight mb-4">Devmachine for Mac.</h2>
+          <p class="text-[#9a9a9a] max-w-lg">
+            The easiest way in. It sets up your first machine, even a virtual one on your Mac, then puts every
+            workspace, session and agent in one window. Your sessions keep running when you close it.
+          </p>
+        </div>
+        <div>
+          <div class="flex flex-wrap gap-3">
+            <a
+              href={`${base}app/`}
+              class="inline-block border border-white px-8 py-3 text-sm font-mono uppercase tracking-wide hover:bg-white hover:text-black transition-colors"
+            >
+              See the app →
+            </a>
+            <a
+              href={appDmg}
+              class="inline-block border border-white bg-white text-black px-8 py-3 text-sm font-mono uppercase tracking-wide hover:bg-transparent hover:text-white transition-colors"
+            >
+              Download for macOS
+            </a>
+          </div>
+          <p class="text-xs font-mono text-[#9a9a9a] mt-4 break-words">brew install --cask mydevmachine/tap/devmachine-app ·
+            <a href="https://github.com/mydevmachine/app-releases/releases" class="underline underline-offset-2 hover:text-white">All releases →</a>
+          </p>
+        </div>
+      </div>
+      <div class="mt-12"><AppShot shot={{ name: '01-sessions', alt: 'Four sessions of the acme workspace in a grid: Claude Code, Codex, tests and a dev server.' }} /></div>
+      <div class="grid-cards grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 mt-12">
+        {
+          macNew.map((item) => (
+            <a href={item.href} class="block p-5 hover:bg-white/5 min-w-0">
+              <h3 class="text-lg font-light tracking-tight mb-2">{item.title}</h3>
+              <p class="text-sm text-[#9a9a9a] leading-relaxed">{item.body}</p>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
   <section id="get-started" class="frame pt-4 pb-20 scroll-mt-20">
-    <p class="text-xs font-mono uppercase tracking-widest text-[var(--muted)] mb-3">01 / Get started</p>
-    <h2 class="text-3xl sm:text-4xl font-light tracking-tight mb-4">Start with the app, or with the CLI.</h2>
+    <p class="text-xs font-mono uppercase tracking-widest text-[var(--muted)] mb-3">02 / Get started</p>
+    <h2 class="text-3xl sm:text-4xl font-light tracking-tight mb-4">Start with the Mac app.</h2>
     <p class="text-[var(--muted)] max-w-2xl mb-10">
-      Pick one. The Mac app is optional: it runs the same CLI on the same configuration folder, so what you do
-      in one shows up in the other. Switch any time.
+      Download it and it walks you through the rest. Prefer the terminal? The CLI does everything the app does,
+      on the same configuration, so you can switch any time.
     </p>
 
     <div class="grid-cards grid-cols-1 min-[900px]:grid-cols-2">
       <div id="path-app" class="p-5 sm:p-6 flex flex-col min-w-0">
-        <p class="text-xs font-mono uppercase tracking-widest text-[var(--muted)] mb-2">Easier · macOS</p>
+        <p class="text-xs font-mono uppercase tracking-widest text-[var(--muted)] mb-2">Recommended · macOS</p>
         <h3 class="text-2xl font-light tracking-tight mb-5">Start with the app</h3>
         <ol class="space-y-4 text-sm text-[var(--muted)] leading-relaxed mb-6">
           {
@@ -319,8 +360,8 @@ const jsonLd = [
       </div>
 
       <div id="path-cli" class="p-5 sm:p-6 min-w-0">
-        <p class="text-xs font-mono uppercase tracking-widest text-[var(--muted)] mb-2">macOS or Linux</p>
-        <h3 class="text-2xl font-light tracking-tight mb-5">Start with the CLI</h3>
+        <p class="text-xs font-mono uppercase tracking-widest text-[var(--muted)] mb-2">macOS, Linux or WSL</p>
+        <h3 class="text-2xl font-light tracking-tight mb-5">Prefer the terminal?</h3>
         <div role="tablist" aria-label="Ways to start with the CLI" class="flex border hairline">
           <button
             role="tab"
@@ -411,7 +452,7 @@ const jsonLd = [
 
   <section id="how-it-works" class="dark-section">
     <div class="frame py-20">
-      <p class="text-xs font-mono uppercase tracking-widest text-[#9a9a9a] mb-3">02 / How it works</p>
+      <p class="text-xs font-mono uppercase tracking-widest text-[#9a9a9a] mb-3">03 / How it works</p>
       <h2 class="text-3xl sm:text-4xl font-light tracking-tight mb-12">Many machines. One setup. Any computer.</h2>
       <ol class="how-steps">
         {
@@ -444,7 +485,7 @@ const jsonLd = [
 
 
   <section id="when-a-machine-dies" class="frame pt-20 pb-20">
-    <p class="text-xs font-mono uppercase tracking-widest text-[var(--muted)] mb-3">03 / When a machine dies</p>
+    <p class="text-xs font-mono uppercase tracking-widest text-[var(--muted)] mb-3">04 / When a machine dies</p>
     <h2 class="text-3xl sm:text-4xl font-light tracking-tight mb-4">Lose a machine, not your setup.</h2>
     <p class="text-[var(--muted)] max-w-2xl mb-10">
       Everything a machine runs is written in your configuration: its packages, its workspaces and their tools, the
@@ -480,52 +521,6 @@ const jsonLd = [
     </p>
   </section>
 
-  <section id="devmachine-for-mac" class="dark-section">
-    <div class="frame pt-24 pb-24">
-      <p class="text-xs font-mono uppercase tracking-widest text-[#9a9a9a] mb-3">04 / macOS app</p>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
-        <div>
-          <h2 class="text-3xl sm:text-4xl font-light tracking-tight mb-4">Devmachine for Mac.</h2>
-          <p class="text-[#9a9a9a] max-w-lg">
-            Optional, and easier to start with. Do from one window what you would do with the CLI: set up, open
-            sessions, publish sites, check your machines. It runs the same CLI underneath.
-          </p>
-        </div>
-        <div>
-          <ul class="text-sm text-[#9a9a9a] space-y-2 mb-8">
-            {macFeatures.map((f) => <li>{f}</li>)}
-          </ul>
-          <div class="flex flex-wrap gap-3">
-            <a
-              href={`${base}app/`}
-              class="inline-block border border-white px-8 py-3 text-sm font-mono uppercase tracking-wide hover:bg-white hover:text-black transition-colors"
-            >
-              See the app →
-            </a>
-            <a
-              href={appDmg}
-              class="inline-block border border-white bg-white text-black px-8 py-3 text-sm font-mono uppercase tracking-wide hover:bg-transparent hover:text-white transition-colors"
-            >
-              Download for macOS
-            </a>
-          </div>
-          <p class="text-xs font-mono text-[#9a9a9a] mt-4 break-words">brew install --cask mydevmachine/tap/devmachine-app ·
-            <a href="https://github.com/mydevmachine/app-releases/releases" class="underline underline-offset-2 hover:text-white">All releases →</a>
-          </p>
-        </div>
-      </div>
-      <div class="grid-cards grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 mt-12">
-        {
-          macNew.map((item) => (
-            <a href={item.href} class="block p-5 hover:bg-white/5 min-w-0">
-              <h3 class="text-lg font-light tracking-tight mb-2">{item.title}</h3>
-              <p class="text-sm text-[#9a9a9a] leading-relaxed">{item.body}</p>
-            </a>
-          ))
-        }
-      </div>
-    </div>
-  </section>
 
   <section id="what-you-get" class="frame pt-20 pb-20">
     <p class="text-xs font-mono uppercase tracking-widest text-[var(--muted)] mb-3">05 / What you get</p>
