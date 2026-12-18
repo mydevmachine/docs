@@ -1,7 +1,14 @@
 ---
+interface NavItem {
+  title: string
+  url: string
+  id: string
+  group: string | null
+}
+
 interface NavGroup {
   section: string
-  items: { title: string; url: string; id: string }[]
+  items: NavItem[]
 }
 
 interface Props {
@@ -10,30 +17,67 @@ interface Props {
 }
 
 const { groups, currentUrl } = Astro.props
+
+// Consecutive items with the same group become one block under that group's
+// subheading. Items with no group (a section's overview page, or a page
+// docs/index.md does not list) stay at the top level of the section.
+function blocks(items: NavItem[]) {
+  const out: { group: string | null; items: NavItem[] }[] = []
+  for (const item of items) {
+    const last = out[out.length - 1]
+    if (last && last.group === item.group) last.items.push(item)
+    else out.push({ group: item.group, items: [item] })
+  }
+  return out
+}
 ---
 
 <nav aria-label="Documentation" class="text-sm">
   {
     groups.map((group) => (
-      <div class="mb-6">
-        <p class="text-xs font-mono uppercase tracking-wide text-[var(--muted)] mb-2">{group.section}</p>
-        <ul class="space-y-1">
-          {group.items.map((item) => (
-            <li>
-              <a
-                href={item.url}
-                aria-current={item.url === currentUrl ? 'page' : undefined}
-                class:list={[
-                  'block py-1 px-2 -mx-2',
-                  item.url === currentUrl ? 'font-semibold bg-[var(--card)] border hairline' : 'text-[var(--muted)] hover:text-[var(--ink)]',
-                ]}
-              >
-                {item.title}
-              </a>
-            </li>
-          ))}
-        </ul>
+      <div class="mb-8">
+        <p class="nav-section">{group.section}</p>
+        {blocks(group.items).map((block) => (
+          <div class:list={[block.group && 'mt-4']}>
+            {block.group && <p class="nav-group">{block.group}</p>}
+            <ul class="space-y-1">
+              {block.items.map((item) => (
+                <li>
+                  <a
+                    href={item.url}
+                    aria-current={item.url === currentUrl ? 'page' : undefined}
+                    class:list={[
+                      'block py-1 px-2 -mx-2',
+                      item.url === currentUrl ? 'font-semibold bg-[var(--card)] border hairline' : 'text-[var(--muted)] hover:text-[var(--ink)]',
+                    ]}
+                  >
+                    {item.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
     ))
   }
 </nav>
+
+<style>
+  .nav-section {
+    margin: 0 0 0.75rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .nav-group {
+    margin: 0 0 0.35rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+</style>

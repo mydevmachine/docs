@@ -28,7 +28,7 @@ export async function getSortedDocs(): Promise<DocEntry[]> {
 
 export interface NavGroup {
   section: string
-  items: { title: string; url: string; id: string }[]
+  items: { title: string; url: string; id: string; group: string | null }[]
 }
 
 export async function getNavGroups(): Promise<NavGroup[]> {
@@ -37,7 +37,7 @@ export async function getNavGroups(): Promise<NavGroup[]> {
   for (const entry of docs) {
     const section = entry.data.section!
     if (!groups.has(section)) groups.set(section, { section, items: [] })
-    groups.get(section)!.items.push({ title: entry.data.title, url: urlFor(entry), id: entry.id })
+    groups.get(section)!.items.push({ title: entry.data.title, url: urlFor(entry), id: entry.id, group: entry.data.group ?? null })
   }
   return SECTION_ORDER.filter((s) => groups.has(s)).map((s) => groups.get(s)!)
 }

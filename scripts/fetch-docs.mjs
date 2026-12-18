@@ -46,6 +46,7 @@ function sectionFor(relPath) {
   }
   if (relPath === 'getting-started.md') return 'Getting started'
   if (relPath === 'agent-setup.md') return 'Getting started'
+  if (relPath === 'what-you-need.md') return 'Getting started'
   if (relPath === 'day-to-day.md') return 'Getting started'
   if (relPath === 'upgrade.md') return 'Getting started'
   if (relPath === 'supported-systems.md') return 'Getting started'
@@ -117,7 +118,25 @@ function parseIndexOrder(markdown) {
   return order
 }
 
+// A `### Heading` under a section of docs/index.md groups the pages listed
+// below it; the sidebar shows it as a subheading. Only list items count, so
+// a link in a section's intro paragraph never picks up a group.
+function parseIndexGroups(markdown) {
+  const groups = new Map()
+  let current = null
+  for (const line of markdown.split('\n')) {
+    if (line.startsWith('## ')) current = null
+    else if (line.startsWith('### ')) current = line.slice(4).trim()
+    else if (current && line.startsWith('- [')) {
+      const m = line.match(/\]\(([a-zA-Z0-9_./-]+\.md)/)
+      if (m && !groups.has(publicPath(m[1]))) groups.set(publicPath(m[1]), current)
+    }
+  }
+  return groups
+}
+
 const indexOrder = parseIndexOrder(indexRaw)
+const indexGroups = parseIndexGroups(indexRaw)
 
 function orderFor(relPath) {
   const path = publicPath(relPath)
@@ -231,6 +250,7 @@ for (const { relPath, file, sourcePath } of sources) {
     `title: ${JSON.stringify(title)}`,
     `section: ${JSON.stringify(section)}`,
     `order: ${orderFor(relPath)}`,
+    `group: ${JSON.stringify(indexGroups.get(publicPath(relPath)) ?? null)}`,
     `sourcePath: ${JSON.stringify(sourcePath)}`,
     `summary: ${JSON.stringify(summary)}`,
     ...Object.entries(guide).map(([key, value]) => `${key}: ${JSON.stringify(value)}`),

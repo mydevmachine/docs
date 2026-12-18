@@ -7,6 +7,7 @@ const docs = defineCollection({
     title: z.string(),
     section: z.string().nullable(),
     order: z.number(),
+    group: z.string().nullable().optional(),
     sourcePath: z.string(),
     summary: z.string(),
     description: z.string().nullable().optional(),
