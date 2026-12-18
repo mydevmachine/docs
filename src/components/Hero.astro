@@ -228,10 +228,9 @@ const restText = 'main · 2 workspaces, 1 agent at work'
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    min-height: 100svh;
     display: flex;
     align-items: center;
-    padding: 112px 0 72px;
+    padding: 48px 0;
     font-size: 15px;
     -webkit-font-smoothing: antialiased;
   }
@@ -350,8 +349,9 @@ const restText = 'main · 2 workspaces, 1 agent at work'
 
   .mh-scene {
     position: relative;
-    width: calc(100% + 64px);
-    margin-right: -64px;
+    width: 100%;
+    max-width: 560px;
+    margin-left: auto;
   }
 
   #ws-figure {
