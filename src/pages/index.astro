@@ -1,9 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro'
 import Hero from '../components/Hero.astro'
-import AppDemo from '../components/AppDemo.astro'
 import AppShot from '../components/AppShot.astro'
-import HarnessMock from '../components/HarnessMock.astro'
+import HeroVideo from '../components/HeroVideo.astro'
 const base = import.meta.env.BASE_URL
 
 const principles = [
@@ -273,7 +272,7 @@ const jsonLd = [
       <p class="text-xs text-[var(--muted)] mt-4">Free and open source · macOS 14 or later · <a href={`${base}getting-started/`} class="underline underline-offset-2 hover:text-[var(--ink)]">CLI for Linux and WSL</a></p>
     </div>
     <div class="frame-wide mt-16">
-      <HarnessMock />
+      <HeroVideo />
     </div>
   </section>
 
@@ -319,7 +318,6 @@ const jsonLd = [
     </div>
   </section>
 
-  <AppDemo />
 
   <section id="principles" aria-labelledby="principles-title" class="frame pt-4 pb-16">
     <p class="text-xs font-mono uppercase tracking-widest text-[var(--muted)] mb-3">Why</p>
@@ -711,26 +709,19 @@ const jsonLd = [
     </div>
   </section>
 
-  <Hero
-    level="h2"
-    eyebrow="Be your own datacenter"
-    headline="Your devices, acting as one."
-    subline="A VPS, an old laptop, the Mac on your desk: one configuration sets them up, locks them down and connects them into one network that is yours."
-  />
-
-  <section id="read-the-docs" class="frame pt-20 pb-28 text-center">
-    <p class="text-xs font-mono uppercase tracking-widest text-[var(--muted)] mb-3">09 / Documentation</p>
-    <h2 class="text-3xl sm:text-5xl font-light tracking-tight mb-5">Everything is written down.</h2>
-    <p class="text-[var(--muted)] max-w-xl mx-auto mb-10">
+  <Hero level="h2">
+    <p class="text-xs font-mono uppercase tracking-widest text-[var(--muted)] mb-3">Documentation</p>
+    <h2 id="hero-title" class="text-2xl sm:text-3xl font-light tracking-tight mb-4">Everything is written down.</h2>
+    <p class="text-[var(--muted)] max-w-md mb-8">
       How each command works, why it works that way, and what to do when something fails.
     </p>
     <a
       href={`${base}getting-started/`}
-      class="inline-block border border-[var(--ink)] px-10 py-4 text-base font-mono uppercase tracking-wide hover:bg-[var(--ink)] hover:text-[var(--bg)] transition-colors"
+      class="inline-block border border-[var(--ink)] px-7 py-3 text-sm font-mono uppercase tracking-wide hover:bg-[var(--ink)] hover:text-[var(--bg)] transition-colors"
     >
       Read the documentation →
     </a>
-  </section>
+  </Hero>
 
   <script is:inline>
     ;(() => {

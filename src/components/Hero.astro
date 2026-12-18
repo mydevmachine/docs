@@ -1,8 +1,8 @@
 ---
 interface Props {
-  eyebrow: string
-  headline: string
-  subline: string
+  eyebrow?: string
+  headline?: string
+  subline?: string
   // The home's first heading is the harness; this scene sits lower, under an h2.
   level?: 'h1' | 'h2'
 }
@@ -16,6 +16,7 @@ const restText = 'main · 2 workspaces, 1 agent at work'
 <section class="mh-hero" id="hero" aria-labelledby="hero-title">
   <div class="frame mh-grid">
     <div class="mh-copy">
+      {Astro.slots.has('default') ? <slot /> : <>
       <p class="mh-eyebrow">{eyebrow}</p>
       <Heading id="hero-title" class="mh-title">{headline}</Heading>
       <p class="mh-sub">{subline}</p>
@@ -26,6 +27,7 @@ const restText = 'main · 2 workspaces, 1 agent at work'
         </a>
         <a class="mh-btn mh-btn-ghost" href={`${base}#get-started`}>Get started</a>
       </div>
+      </>}
     </div>
 
     <div class="mh-scene">

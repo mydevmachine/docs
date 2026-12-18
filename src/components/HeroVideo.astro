@@ -1,0 +1,295 @@
+---
+// The hero's tour of the app: the same recordings as the app page, each one a
+// real demo walk (scripts/site_demo_videos.sh in devmachine-app). The tabs
+// advance on their own as each recording ends, until someone picks one.
+const base = import.meta.env.BASE_URL
+
+const scenes = [
+  { id: 'operator', tab: 'Ask the Operator', caption: 'Pick your coding agent, then ask the Operator for anything. It runs devmachine for you.' },
+  { id: 'sessions', tab: 'Grid sessions', caption: "A workspace's sessions side by side. Move, resize and widen each one." },
+  { id: 'context', tab: 'Session awareness', caption: "Beside each session: the agent's to-do list, its pull requests, and every link it mentions." },
+  { id: 'scheduled', tab: 'Scheduled tasks', caption: 'Tasks that run on their own in a workspace, with your Mac off: a command, or a prompt for Claude or Codex.' },
+  { id: 'dashboard', tab: 'Dashboards', caption: 'Ask for a dashboard in plain words and the Operator writes a new Home page for the workspace.' },
+  { id: 'share', tab: 'Share a session', caption: 'Share a live session: others open it in their browser and work with you.' },
+  { id: 'publish', tab: 'Publish an app', caption: 'Publish a port as an https app at your own address.' },
+  { id: 'quickchat', tab: 'Quick chat', caption: 'Press ⌃⌥Space over any app, ask, and the answer streams in, on your own Claude or Codex login.' },
+  { id: 'ask', tab: 'Ask about a session', caption: "Ask about a running session. The answer comes from its transcript, and the session keeps working." },
+  { id: 'home', tab: 'Home', caption: 'Your machines and coding agent usage at a glance. Arrange, resize and add widgets.' },
+  { id: 'chats', tab: 'Chats', caption: 'Chat with Claude or Codex on any workspace or on this Mac. Read only.' },
+  { id: 'cli', tab: 'The CLI', caption: 'Prefer the terminal? The same commands: add a machine, add a package, sync.' },
+]
+const MAIN = 6
+const src = (name: string) => `${base}demo/${name}`
+const first = scenes[0]
+---
+
+<div class="hv" data-hero-video>
+  <div class="hv-tabs" role="tablist" aria-label="What the app does">
+    {
+      scenes.map((scene, i) => (
+        <button
+          type="button"
+          role="tab"
+          id={`hv-tab-${scene.id}`}
+          aria-controls="hv-panel"
+          aria-selected={i === 0 ? 'true' : 'false'}
+          tabindex={i === 0 ? '0' : '-1'}
+          data-scene={scene.id}
+          data-caption={scene.caption}
+          class:list={['hv-tab', { 'hv-extra': i >= MAIN }]}
+        >
+          {scene.tab}
+          <span class="hv-bar" aria-hidden="true"><i></i></span>
+        </button>
+      ))
+    }
+    <button type="button" class="hv-more" aria-expanded="false">More ▾</button>
+  </div>
+
+  <div id="hv-panel" role="tabpanel" aria-labelledby={`hv-tab-${first.id}`} class="hv-panel">
+    <div class="hv-frame">
+      <video muted playsinline preload="metadata" poster={src(`${first.id}-poster.webp`)} aria-label={first.caption}>
+        <source src={src(`${first.id}.webm`)} type="video/webm" />
+        <source src={src(`${first.id}.mp4`)} type="video/mp4" />
+      </video>
+      <button type="button" class="hv-motion" aria-pressed="false" aria-label="Pause video" title="Pause video">
+        <svg class="hv-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14"></rect><rect x="14" y="5" width="4" height="14"></rect></svg>
+        <svg class="hv-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
+      </button>
+    </div>
+    <p class="hv-caption" aria-live="polite">{first.caption}</p>
+  </div>
+</div>
+
+<script is:inline define:vars={{ base }}>
+  ;(() => {
+    const root = document.querySelector('[data-hero-video]')
+    if (!root) return
+    const video = root.querySelector('video')
+    const caption = root.querySelector('.hv-caption')
+    const panel = root.querySelector('#hv-panel')
+    const motion = root.querySelector('.hv-motion')
+    const more = root.querySelector('.hv-more')
+    const tabs = Array.from(root.querySelectorAll('[role="tab"]'))
+    const url = (name) => `${base}demo/${name}`
+    let current = 0
+    let touring = true
+    let paused = matchMedia('(prefers-reduced-motion: reduce)').matches
+    let visible = false
+
+    const shown = () => tabs.filter((t) => !t.classList.contains('hv-extra') || root.classList.contains('hv-open'))
+
+    function play() {
+      if (paused || !visible) return
+      const p = video.play()
+      if (p) p.catch(() => {})
+    }
+
+    function show(index, focus) {
+      current = index
+      const tab = tabs[index]
+      const scene = tab.dataset.scene
+      for (const t of tabs) {
+        const on = t === tab
+        t.setAttribute('aria-selected', String(on))
+        t.tabIndex = on ? 0 : -1
+        t.querySelector('i').style.transform = 'scaleX(0)'
+      }
+      panel.setAttribute('aria-labelledby', tab.id)
+      caption.textContent = tab.dataset.caption
+      video.setAttribute('aria-label', tab.dataset.caption)
+      video.poster = url(`${scene}-poster.webp`)
+      const [webm, mp4] = video.querySelectorAll('source')
+      webm.src = url(`${scene}.webm`)
+      mp4.src = url(`${scene}.mp4`)
+      video.load()
+      play()
+      if (focus) tab.focus()
+    }
+
+    video.addEventListener('timeupdate', () => {
+      if (!video.duration) return
+      tabs[current].querySelector('i').style.transform = `scaleX(${video.currentTime / video.duration})`
+    })
+    video.addEventListener('ended', () => {
+      if (!touring) {
+        video.currentTime = 0
+        play()
+        return
+      }
+      const list = shown()
+      show(tabs.indexOf(list[(list.indexOf(tabs[current]) + 1) % list.length]), false)
+    })
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => {
+        touring = false
+        show(i, false)
+      })
+      tab.addEventListener('keydown', (e) => {
+        const list = shown()
+        const at = list.indexOf(tab)
+        const next = { ArrowRight: list[(at + 1) % list.length], ArrowLeft: list[(at - 1 + list.length) % list.length] }[e.key]
+        if (!next) return
+        e.preventDefault()
+        touring = false
+        show(tabs.indexOf(next), true)
+      })
+    })
+
+    more.addEventListener('click', () => {
+      const open = root.classList.toggle('hv-open')
+      more.setAttribute('aria-expanded', String(open))
+      more.textContent = open ? 'Fewer ▴' : 'More ▾'
+    })
+
+    function updateMotion() {
+      motion.setAttribute('aria-pressed', String(paused))
+      const label = paused ? 'Play video' : 'Pause video'
+      motion.setAttribute('aria-label', label)
+      motion.title = label
+    }
+    motion.addEventListener('click', () => {
+      paused = !paused
+      updateMotion()
+      if (paused) video.pause()
+      else play()
+    })
+    updateMotion()
+
+    new IntersectionObserver((entries) => {
+      visible = entries.some((e) => e.isIntersecting)
+      if (visible) play()
+      else video.pause()
+    }, { threshold: 0.25 }).observe(video)
+  })()
+</script>
+
+<style>
+  .hv-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem;
+    margin: 0 auto 1.25rem;
+    max-width: 980px;
+  }
+
+  @media (max-width: 640px) {
+    .hv-tabs {
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-inline: -16px;
+      padding-inline: 16px;
+    }
+  }
+
+  .hv-tab,
+  .hv-more {
+    position: relative;
+    overflow: hidden;
+    padding: 0.6rem 1rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+    border-radius: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .hv-tab:hover,
+  .hv-more:hover {
+    color: var(--ink);
+  }
+
+  .hv-tab[aria-selected='true'] {
+    color: var(--ink);
+    background: var(--card);
+    box-shadow: 0 0 0 1px var(--line);
+  }
+
+  .hv-extra {
+    display: none;
+  }
+
+  .hv-open .hv-extra {
+    display: inline-block;
+  }
+
+  .hv-bar {
+    position: absolute;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.3rem;
+    height: 2px;
+    background: transparent;
+  }
+
+  .hv-tab[aria-selected='true'] .hv-bar {
+    background: var(--line);
+  }
+
+  .hv-bar i {
+    display: block;
+    height: 100%;
+    background: var(--ink);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s linear;
+  }
+
+  .hv-frame {
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #0f1115;
+    box-shadow:
+      0 0 0 1px var(--line),
+      0 30px 80px -30px rgb(15 20 26 / 0.35);
+    aspect-ratio: 2520 / 1620;
+  }
+
+  .hv-frame video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hv-motion {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    background: rgb(0 0 0 / 0.55);
+    color: #fff;
+    cursor: pointer;
+  }
+
+  .hv-motion svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .hv-motion .hv-play,
+  .hv-motion[aria-pressed='true'] .hv-pause {
+    display: none;
+  }
+
+  .hv-motion[aria-pressed='true'] .hv-play {
+    display: block;
+  }
+
+  .hv-caption {
+    margin-top: 1rem;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+</style>
