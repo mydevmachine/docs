@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro'
 import Hero from '../components/Hero.astro'
 import AppDemo from '../components/AppDemo.astro'
 import AppShot from '../components/AppShot.astro'
+import HarnessMock from '../components/HarnessMock.astro'
 const base = import.meta.env.BASE_URL
 
 const principles = [
@@ -255,21 +256,24 @@ const jsonLd = [
 
 
 <BaseLayout title="devmachine - Your agents, orchestrated." description={description} current="home" jsonLd={jsonLd}>
-  <section id="harness" class="frame pt-24 sm:pt-20 pb-16" aria-labelledby="harness-title">
-    <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-10 items-center">
-      <div>
-        <p class="text-xs font-mono uppercase tracking-widest text-[var(--muted)] mb-5">The harness for your coding agents</p>
-        <h1 id="harness-title" class="harness-title">Your agents, orchestrated.</h1>
-        <p class="text-lg text-[var(--muted)] leading-relaxed mt-6 max-w-[34ch]">
-          Claude Code, Codex and any agent you like, each project in its own workspace, across your VPS, your Mac
-          and every machine you own. Steered from one window. Free and open source.
-        </p>
-        <div class="flex flex-wrap gap-3 mt-8">
-          <a href={appDmg} class="inline-flex items-center gap-2 bg-[var(--ink)] text-[var(--bg)] border border-[var(--ink)] px-6 py-3 text-sm font-mono uppercase tracking-wide hover:opacity-90">Download for Mac →</a>
-          <a href={`${base}#get-started`} class="inline-block border hairline px-6 py-3 text-sm font-mono uppercase tracking-wide hover:bg-[var(--card)]">Get started</a>
-        </div>
+  <section id="harness" class="pt-24 sm:pt-28 pb-20" aria-labelledby="harness-title">
+    <div class="frame text-center">
+      <a href={`${base}guides/when-a-machine-dies/`} class="harness-pill">
+        <span class="harness-pill-new">New</span> Rebuild a dead machine in one command <span aria-hidden="true">→</span>
+      </a>
+      <h1 id="harness-title" class="harness-title">Your agents, orchestrated.</h1>
+      <p class="harness-sub">
+        Claude Code, Codex and any agent you like, each project in its own workspace, across your VPS, your Mac
+        and every machine you own. Steered from one window.
+      </p>
+      <div class="flex flex-wrap justify-center gap-3 mt-9">
+        <a href={appDmg} class="inline-flex items-center gap-2 bg-[var(--ink)] text-[var(--bg)] border border-[var(--ink)] px-7 py-3.5 text-sm font-mono uppercase tracking-wide hover:opacity-90">Download for Mac</a>
+        <a href="https://github.com/mydevmachine/devmachine" class="inline-flex items-center gap-2 border hairline bg-[var(--card)] px-7 py-3.5 text-sm font-mono uppercase tracking-wide hover:bg-[var(--bg)]">View on GitHub</a>
       </div>
-      <AppShot shot={{ name: '01-sessions', alt: 'Four sessions of the acme workspace in a grid: Claude Code, Codex, tests and a dev server.' }} eager />
+      <p class="text-xs text-[var(--muted)] mt-4">Free and open source · macOS 14 or later · <a href={`${base}getting-started/`} class="underline underline-offset-2 hover:text-[var(--ink)]">CLI for Linux and WSL</a></p>
+    </div>
+    <div class="frame-wide mt-16">
+      <HarnessMock />
     </div>
   </section>
 

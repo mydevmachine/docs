@@ -983,9 +983,46 @@ body {
 }
 
 .harness-title {
-  margin: 0;
-  font-size: clamp(44px, 5.4vw, 72px);
-  font-weight: 400;
-  line-height: 0.98;
-  letter-spacing: -0.04em;
+  margin: 0 auto;
+  max-width: 16ch;
+  font-size: clamp(46px, 6.4vw, 84px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.harness-sub {
+  margin: 26px auto 0;
+  max-width: 44rem;
+  font-size: clamp(17px, 1.6vw, 20px);
+  line-height: 1.5;
+  color: var(--muted);
+  text-wrap: balance;
+}
+
+.harness-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 28px;
+  padding: 5px 14px 5px 5px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  font-size: 13.5px;
+  color: var(--ink);
+}
+
+.harness-pill-new {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 12px;
+}
+
+.frame-wide {
+  width: min(1240px, calc(100% - 32px));
+  margin-left: auto;
+  margin-right: auto;
 }
