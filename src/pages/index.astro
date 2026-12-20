@@ -373,7 +373,8 @@ const jsonLd = [
     </div>
   </section>
 
-  <section id="what-you-get" class="frame pt-20 pb-20">
+  <section id="what-you-get" class="dark-band">
+   <div class="frame pt-20 pb-20">
     <p class="text-xs font-mono uppercase tracking-widest text-[var(--muted)] mb-3">03 / What you get</p>
     <h2 class="text-3xl sm:text-4xl font-light tracking-tight mb-10">Everything you need, on your own network.</h2>
     <div class="grid-cards grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
@@ -386,37 +387,38 @@ const jsonLd = [
         ))
       }
     </div>
+   </div>
   </section>
 
-  <section id="build-on-it" class="dark-section">
+  <section id="build-on-it">
     <div class="frame pt-24 pb-24">
-      <p class="text-xs font-mono uppercase tracking-widest text-[#9a9a9a] mb-3">04 / Build on it</p>
+      <p class="text-xs font-mono uppercase tracking-widest text-[var(--muted)] mb-3">04 / Build on it</p>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
         <div>
           <h2 class="text-3xl sm:text-4xl font-light tracking-tight mb-4">CLI, API, Desktop, your way.</h2>
-          <p class="text-[#9a9a9a] max-w-lg mb-4">
+          <p class="text-[var(--muted)] max-w-lg mb-4">
             The Mac app is one way in. Your workspaces answer a short HTTP API inside your tailnet: list the sessions,
             start one, type into it, read its screen. Every CLI command also prints JSON. Build the harness you want on
             top: a phone app, a dashboard, an agent that runs other agents.
           </p>
           <p class="text-sm">
-            <a href={`${base}guides/build-on-devmachine-remote/`} class="underline underline-offset-2 text-[#9a9a9a] hover:text-white">What to build →</a>
-            <a href={`${base}reference/remote-api/`} class="underline underline-offset-2 text-[#9a9a9a] hover:text-white ml-4">The API →</a>
+            <a href={`${base}guides/build-on-devmachine-remote/`} class="underline underline-offset-2 text-[var(--muted)] hover:text-[var(--ink)]">What to build →</a>
+            <a href={`${base}reference/remote-api/`} class="underline underline-offset-2 text-[var(--muted)] hover:text-[var(--ink)] ml-4">The API →</a>
           </p>
         </div>
-        <div class="border border-white/20 p-4 sm:p-5 font-mono text-sm min-w-0">
-          <p class="text-[#9a9a9a] mb-2"># which agents are waiting for you?</p>
+        <div class="border hairline bg-[var(--card)] p-4 sm:p-5 font-mono text-sm min-w-0">
+          <p class="text-[var(--muted)] mb-2"># which agents are waiting for you?</p>
           <p class="break-words">curl -H "Authorization: Bearer $TOKEN" $REMOTE/v1/sessions</p>
-          <p class="text-[#9a9a9a] mt-4 mb-2"># answer one</p>
+          <p class="text-[var(--muted)] mt-4 mb-2"># answer one</p>
           <p class="break-words">curl -X POST -d '&#123;"text": "yes"&#125;' $REMOTE/v1/workspaces/acme/sessions/checkout/input</p>
         </div>
       </div>
       <div class="grid-cards grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 mt-12">
         {
           buildIdeas.map((item) => (
-            <a href={item.href} class="block p-5 hover:bg-white/5 min-w-0">
+            <a href={item.href} class="block p-5 hover:bg-[var(--card)] min-w-0">
               <h3 class="text-lg font-light tracking-tight mb-2">{item.title}</h3>
-              <p class="text-sm text-[#9a9a9a] leading-relaxed">{item.body}</p>
+              <p class="text-sm text-[var(--muted)] leading-relaxed">{item.body}</p>
             </a>
           ))
         }
@@ -439,7 +441,8 @@ const jsonLd = [
     </a>
   </Hero>
 
-  <section id="faq" class="frame pt-20 pb-20">
+  <section id="faq" class="dark-band dark-band-alt">
+   <div class="frame pt-20 pb-20">
     <div class="grid grid-cols-1 min-[900px]:grid-cols-[minmax(0,20rem)_1fr] gap-10 min-[900px]:gap-16">
       <div class="min-[900px]:sticky min-[900px]:top-24 min-[900px]:self-start">
         <p class="text-xs font-mono uppercase tracking-widest text-[var(--muted)] mb-3">05 / FAQ</p>
@@ -471,6 +474,7 @@ const jsonLd = [
         }
       </div>
     </div>
+   </div>
   </section>
 
 

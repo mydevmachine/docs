@@ -82,6 +82,33 @@ body {
   color: var(--dark-ink);
 }
 
+/* A dark band whose content uses the ordinary tokens: they flip inside it. */
+.dark-band {
+  --bg: var(--dark-bg);
+  --ink: var(--dark-ink);
+  --muted: #9a9a9a;
+  --line: var(--dark-line);
+  --card: #111111;
+  --accent-ink: #5aa9e6;
+  --focus: #5aa9e6;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.dark-band-alt {
+  --bg: #15171b;
+  --line: #2c2f35;
+  --card: #1c1f24;
+}
+
+:root[data-theme="dark"] .dark-band {
+  --bg: #0d0d0d;
+}
+
+:root[data-theme="dark"] .dark-band-alt {
+  --bg: #15171b;
+}
+
 .dark-section .hairline {
   border-color: var(--dark-line);
 }
@@ -1025,4 +1052,65 @@ body {
   width: min(1240px, calc(100% - 32px));
   margin-left: auto;
   margin-right: auto;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem 2rem;
+}
+
+@media (min-width: 900px) {
+  .footer-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.4fr);
+  }
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.footer-col a:not(.bmc-btn) {
+  color: var(--muted);
+}
+
+.footer-col a:not(.bmc-btn):hover {
+  color: var(--ink);
+}
+
+.footer-head {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink);
+  margin-bottom: 0.25rem;
+}
+
+.bmc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 42px;
+  padding: 0 16px;
+  background: #ffdd00;
+  color: #000;
+  border: 1px solid #000;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.bmc-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.15);
+}
+
+.bmc-btn svg {
+  width: 16px;
+  height: 23px;
 }
