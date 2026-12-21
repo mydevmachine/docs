@@ -1,38 +1,39 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro'
 import Hero from '../components/Hero.astro'
-import AppShot from '../components/AppShot.astro'
 import HeroVideo from '../components/HeroVideo.astro'
 const base = import.meta.env.BASE_URL
 
-const steps = [
+const widgetKinds = ['Load and memory', 'Uptime', 'Service status', 'Live logs', 'Pull request checks', 'Agent approvals', 'Token usage', 'Buttons and toggles', 'Any web page', 'Your own command']
+const highlights = [
   {
-    icon: 'server',
-    title: 'Your machines',
-    body: 'One or many: a VPS you rent, an old laptop or Mac, or a virtual machine on your Mac. One configuration sets them all up, locks them down and connects them.',
+    image: 'menubar',
+    title: 'Know what you have left',
+    body: 'Claude Code and Codex limits, resets and tokens in the menu bar, beside your open pull requests.',
+    alt: 'The menu bar window: Claude and Codex usage bars for the session and the week, with when each resets, above a chart of tokens per day.',
+    href: `${base}app/#menu-bar`,
   },
   {
-    icon: 'workspaces',
-    title: 'Workspaces',
-    body: 'Isolate one project or many. Each can have its own tech stack, logins and AI subscription. Open any of them by name, whichever machine it is on.',
+    image: 'quickchat',
+    title: 'Ask from any app',
+    body: 'Press ⌃⌥Space and the answer streams in over whatever you are doing, on your own Claude or Codex login.',
+    alt: 'The quick chat panel answering how to list tmux sessions on another socket, with two commands ready to copy.',
+    href: `${base}app/#quick-chat`,
   },
   {
-    icon: 'laptop',
-    title: 'You and your agents',
-    body: 'Work from your terminal, a tablet over SSH, Claude Code on your phone, or our Mac app. Build from anywhere.',
+    image: 'network',
+    title: 'See your whole network',
+    body: 'A map of your machines, the sites they publish and how they reach each other. It changes when they do.',
+    alt: 'A map with the internet at the top and five machines below, laptop, lab, main, staging and homebox, joined by the sites and links between them.',
+    href: `${base}app/#machines`,
   },
-]
-
-const benefits = [
-  { title: 'One workspace per project', body: "Projects never see each other's files or tokens." },
-  { title: 'Work from any computer', body: 'Your code lives on your computers. No lock-in.' },
-  { title: 'Agents ready to work', body: 'Claude Code, Codex and your skills in every workspace.' },
-  { title: 'Flexible at the core', body: 'Install from existing packages or create your own. Keep it private or share it.' },
-  { title: 'Put your site online', body: 'Your app at app.example.com, with HTTPS, in one command. No server setup.' },
-  { title: 'Locked down from the start', body: 'No passwords, and no workspace runs as root. Safety first.' },
-  { title: 'Rebuild any machine', body: 'Your whole setup is saved and versioned. A dead server is a new one and one command.' },
-  { title: 'Build by day, run agents 24/7', body: 'Use it for daily work, or keep agents running around the clock. Full control.' },
-  { title: 'The network, done for you', body: 'A private network between your machines, tunnels, DNS and HTTPS. Only what you publish is public.' },
+  {
+    image: 'themes',
+    title: 'Make it look like yours',
+    body: 'Three themes, and your own photo or your network as the background. A theme of your own is one YAML file.',
+    alt: 'The Appearance settings with the Obsidian, Daylight and Campfire themes and a row of Home backgrounds.',
+    href: `${base}app/#themes`,
+  },
 ]
 
 const layers = [
@@ -49,16 +50,6 @@ const contrast = [
   { topic: 'A machine dies', laptop: 'Rebuild it by hand', ours: 'One command and a sync' },
 ]
 
-const rebuildSteps = [
-  { cmd: 'devmachine machines replace main --address 198.51.100.40', note: 'a new server takes the old one\'s name' },
-  { cmd: 'devmachine sync --machine main', note: 'packages, workspaces, sites: back as they were' },
-  { cmd: 'devmachine doctor --machine main', note: 'lists the logins only you can redo' },
-]
-const rebuildFacts = [
-  { value: '24 s', label: 'to take over the new server' },
-  { value: '6 min', label: 'to sync a full VPS back' },
-  { value: '0', label: 'workspaces lost on your other machines' },
-]
 const buildIdeas = [
   { title: 'A phone app', body: 'See which agents wait for you, read what they ask, answer from anywhere.', href: `${base}guides/build-on-devmachine-remote/#1-a-phone-app` },
   { title: 'A page of your own', body: 'Only the sessions you care about, a button per chore, the last lines of each agent.', href: `${base}guides/build-on-devmachine-remote/#2-a-page-of-your-own` },
@@ -66,33 +57,7 @@ const buildIdeas = [
   { title: 'Scripts and widgets', body: 'Every command speaks JSON, so a script, a shortcut or a widget reads the same data the app does.', href: `${base}reference/commands/` },
 ]
 
-const tiers = [
-  { label: 'A few apps', ram: '8 GB RAM', cpu: '2 vCPU', disk: '100 GB disk', body: 'One or two apps and a coding agent.' },
-  { label: 'Recommended', ram: '16 GB RAM', cpu: '4 vCPU', disk: '200 GB disk', body: 'Several apps and coding agents at once.' },
-  { label: 'Full development', ram: '32 GB RAM', cpu: '8 vCPU', disk: '400 GB disk', body: 'Docker and many intensive apps running together.' },
-]
-const recommendedTier = 1
-
-const installLines = [
-  { cmd: 'curl -fsSL https://mydevmachine.sh/install.sh | sh', comment: '' },
-  { cmd: 'devmachine setup', comment: '# connect your server' },
-  { cmd: 'devmachine skills add', comment: '# interact from any LLM session with your machine(s)' },
-]
-
 const appDmg = 'https://github.com/mydevmachine/app-releases/releases/latest/download/Devmachine.dmg'
-const macNew = [
-  { title: 'Setup, guided', body: 'No server yet? It makes a virtual machine on your Mac. Every command and log in view.', href: `${base}app/#setup` },
-  { title: 'Sessions that stay', body: 'Claude Code, Codex and terminals side by side. Quit or update the app: they keep running.', href: `${base}app/#sessions` },
-  { title: 'Everything your agents ask', body: 'One page for every question your agents wait on. Answer there, or from an island over any app.', href: `${base}app/#all-in-one` },
-  { title: 'Scheduled tasks', body: 'A prompt or a command, every morning or every Monday, with your Mac off.', href: `${base}app/#scheduled` },
-  { title: 'Quick chat', body: 'Press ⌃⌥Space over any app and ask Claude or Codex, on your own subscription.', href: `${base}app/#quick-chat` },
-  { title: 'A Home of your own', body: 'Widgets, buttons and dashboards over your machines, themes included.', href: `${base}app/#home` },
-]
-const appSteps = [
-  { title: 'Download Devmachine for Mac.', body: 'Drag it to Applications and open it.' },
-  { title: 'Let it set you up.', body: 'Run each setup step in a terminal inside the app, or let Claude Code or Codex do it for you.' },
-  { title: 'Open a session.', body: 'Pick a workspace in the sidebar and start working, with Claude Code, Codex or a plain terminal.' },
-]
 
 const description =
   'Turn any Debian, Ubuntu, Arch Linux or macOS machine you own into isolated workspaces for your projects and coding agents, built from one configuration that rebuilds any machine in minutes. Use it from the Mac app, the CLI, or your own app on its API. Free and open source.'
@@ -247,6 +212,7 @@ const jsonLd = [
         <a href={appDmg} class="inline-flex items-center gap-2 bg-[var(--ink)] text-[var(--bg)] border border-[var(--ink)] px-7 py-3.5 text-sm font-mono uppercase tracking-wide hover:opacity-90">Download for Mac</a>
         <a href="https://github.com/mydevmachine/devmachine" class="inline-flex items-center gap-2 border hairline bg-[var(--card)] px-7 py-3.5 text-sm font-mono uppercase tracking-wide hover:bg-[var(--bg)]">View on GitHub</a>
       </div>
+      <p class="text-sm mt-5"><a href={`${base}app/`} class="text-[var(--muted)] underline underline-offset-4 decoration-[var(--line)] hover:text-[var(--ink)] hover:decoration-[var(--ink)]">See everything the app does →</a></p>
       <p class="text-xs text-[var(--muted)] mt-4">Free and open source · macOS 14 or later · <a href={`${base}getting-started/`} class="underline underline-offset-2 hover:text-[var(--ink)]">CLI for Linux and WSL</a></p>
     </div>
     <div class="frame-wide mt-16">
@@ -254,8 +220,8 @@ const jsonLd = [
     </div>
   </section>
 
-  <section id="orchestration" class="frame pt-4 pb-20" aria-labelledby="orchestration-title">
-    <p class="text-xs font-mono uppercase tracking-widest text-[var(--muted)] mb-3">What we orchestrate</p>
+  <section id="how-it-works" class="frame pt-4 pb-20" aria-labelledby="orchestration-title">
+    <p class="text-xs font-mono uppercase tracking-widest text-[var(--muted)] mb-3">02 / How it works</p>
     <h2 id="orchestration-title" class="text-3xl sm:text-4xl font-light tracking-tight mb-4">Not just agents. Everything they run on.</h2>
     <p class="text-[var(--muted)] max-w-2xl mb-10">
       Most agent tools run agents in folders on one laptop: close the lid and they stop, and every project shares
@@ -296,98 +262,45 @@ const jsonLd = [
     </div>
   </section>
 
-  <section id="devmachine-for-mac" class="dark-section">
-    <div class="frame pt-24 pb-24">
-      <p class="text-xs font-mono uppercase tracking-widest text-[#9a9a9a] mb-3">01 / macOS app</p>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
-        <div>
-          <h2 class="text-3xl sm:text-4xl font-light tracking-tight mb-4">Devmachine for Mac.</h2>
-          <p class="text-[#9a9a9a] max-w-lg">
-            The easiest way in. It sets up your first machine, even a virtual one on your Mac, then puts every
-            workspace, session and agent in one window. Your sessions keep running when you close it.
-          </p>
-        </div>
-        <div>
-          <div class="flex flex-wrap gap-3">
-            <a
-              href={`${base}app/`}
-              class="inline-block border border-white px-8 py-3 text-sm font-mono uppercase tracking-wide hover:bg-white hover:text-black transition-colors"
-            >
-              See the app →
-            </a>
-            <a
-              href={appDmg}
-              class="inline-block border border-white bg-white text-black px-8 py-3 text-sm font-mono uppercase tracking-wide hover:bg-transparent hover:text-white transition-colors"
-            >
-              Download for macOS
-            </a>
-          </div>
-          <p class="text-xs font-mono text-[#9a9a9a] mt-4 break-words">brew install --cask mydevmachine/tap/devmachine-app ·
-            <a href="https://github.com/mydevmachine/app-releases/releases" class="underline underline-offset-2 hover:text-white">All releases →</a>
-          </p>
-        </div>
-      </div>
-      <div class="grid-cards grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 mt-12">
-        {
-          macNew.map((item) => (
-            <a href={item.href} class="block p-5 hover:bg-white/5 min-w-0">
-              <h3 class="text-lg font-light tracking-tight mb-2">{item.title}</h3>
-              <p class="text-sm text-[#9a9a9a] leading-relaxed">{item.body}</p>
-            </a>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <section id="how-it-works">
-    <div class="frame py-20">
-      <p class="text-xs font-mono uppercase tracking-widest text-[var(--muted)] mb-3">02 / How it works</p>
-      <h2 class="text-3xl sm:text-4xl font-light tracking-tight mb-12">Many machines. One setup. Any computer.</h2>
-      <ol class="how-steps">
-        {
-          steps.map((step) => (
-            <li class="how-step">
-              <span class="how-icon" aria-hidden="true">
-                {step.icon === 'server' && (
-                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" /><rect x="3" y="13" width="18" height="7" /><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6" /></svg>
-                )}
-                {step.icon === 'workspaces' && (
-                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" /><rect x="13" y="3" width="8" height="8" /><rect x="3" y="13" width="8" height="8" /><rect x="13" y="13" width="8" height="8" /></svg>
-                )}
-                {step.icon === 'laptop' && (
-                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="11" /><path d="M2 19h20M8 9l2.5 2L8 13M12.5 13H16" /></svg>
-                )}
-              </span>
-              <h3 class="text-xl font-light tracking-tight mb-2">{step.title}</h3>
-              <p class="text-sm text-[var(--muted)] leading-relaxed">{step.body}</p>
-            </li>
-          ))
-        }
-      </ol>
-      <p class="text-sm mt-10">
-        <a href={`${base}concepts/machines-and-workspaces/`} class="underline underline-offset-2 text-[var(--muted)] hover:text-[var(--ink)]">
-          How it works →
-        </a>
+  <section id="what-you-get" class="dark-band" aria-labelledby="what-you-get-title">
+    <div class="frame pt-20 pb-20">
+      <p class="text-xs font-mono uppercase tracking-widest text-[var(--muted)] mb-3">03 / What you get</p>
+      <h2 id="what-you-get-title" class="text-3xl sm:text-5xl font-light tracking-tight mb-5 max-w-4xl">Mission control for everything you run.</h2>
+      <p class="text-[var(--muted)] max-w-2xl mb-10">
+        Ask your agent for a dashboard in plain words and it builds one: live charts, logs and pull requests, with
+        buttons that deploy, restart or back up. A command runs only after you allow it.
       </p>
+      <a href={`${base}guides/ask-for-a-project-dashboard/`} class="wyg-shot">
+        <img
+          src={`${base}home/dashboard.webp`}
+          width="1760"
+          height="1320"
+          loading="lazy"
+          decoding="async"
+          alt="A dashboard for a project on Home: load, CPU, memory and disk, service status, uptime, errors, pull request checks and agent sessions, above buttons for maintenance mode, restart, deploy and back up."
+        />
+      </a>
+      <ul class="flex flex-wrap gap-2 mt-6" aria-label="Widgets you can add">
+        {widgetKinds.map((kind) => <li class="border hairline px-3 py-1.5 text-xs font-mono text-[var(--muted)]">{kind}</li>)}
+      </ul>
+      <p class="text-sm mt-6 flex flex-wrap gap-x-6 gap-y-2">
+        <a href={`${base}guides/ask-for-a-project-dashboard/`} class="underline underline-offset-2 hover:text-[var(--muted)]">Ask for your first dashboard →</a>
+        <a href={`${base}concepts/widgets/`} class="underline underline-offset-2 text-[var(--muted)] hover:text-[var(--ink)]">Every widget →</a>
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-12 mt-16">
+        {
+          highlights.map((h) => (
+            <a href={h.href} class="wyg-card block min-w-0">
+              <span class="wyg-shot">
+                <img src={`${base}home/${h.image}.webp`} width="1200" height="750" loading="lazy" decoding="async" alt={h.alt} />
+              </span>
+              <h3 class="text-xl font-light tracking-tight mt-5 mb-2">{h.title}</h3>
+              <p class="text-sm text-[var(--muted)] leading-relaxed">{h.body}</p>
+            </a>
+          ))
+        }
+      </div>
     </div>
-  </section>
-
-  <section id="what-you-get" class="dark-band">
-   <div class="frame pt-20 pb-20">
-    <p class="text-xs font-mono uppercase tracking-widest text-[var(--muted)] mb-3">03 / What you get</p>
-    <h2 class="text-3xl sm:text-4xl font-light tracking-tight mb-10">Everything you need, on your own network.</h2>
-    <div class="grid-cards grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-      {
-        benefits.map((b) => (
-          <div class="p-6">
-            <h3 class="text-lg font-light tracking-tight mb-1">{b.title}</h3>
-            <p class="text-sm text-[var(--muted)] leading-relaxed">{b.body}</p>
-          </div>
-        ))
-      }
-    </div>
-   </div>
   </section>
 
   <section id="build-on-it">
@@ -425,7 +338,6 @@ const jsonLd = [
       </div>
     </div>
   </section>
-
 
   <Hero level="h2">
     <p class="text-xs font-mono uppercase tracking-widest text-[var(--muted)] mb-3">Documentation</p>
@@ -477,49 +389,36 @@ const jsonLd = [
    </div>
   </section>
 
-
 </BaseLayout>
 
 <style>
-  .how-steps {
-    display: grid;
-    gap: 2.5rem;
-  }
-
-  @media (min-width: 900px) {
-    .how-steps {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 4rem;
-    }
-  }
-
-  .how-step {
-    position: relative;
-  }
-
-  .how-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 3.5rem;
-    height: 3.5rem;
-    margin-bottom: 1.25rem;
+  .wyg-shot {
+    display: block;
+    overflow: hidden;
     border: 1px solid var(--line);
-    color: var(--ink);
+    border-radius: 12px;
+    background: #0f1115;
   }
 
-  @media (min-width: 900px) {
-    .how-step:not(:last-child)::after {
-      content: "";
-      position: absolute;
-      top: 1.75rem;
-      left: 4.5rem;
-      right: -3rem;
-      border-top: 1px dashed var(--line);
+  .wyg-shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .wyg-card .wyg-shot img {
+    aspect-ratio: 8 / 5;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .wyg-card .wyg-shot img {
+      transition: transform 0.4s ease;
     }
-  }
 
-  .tier-recommended {
-    box-shadow: inset 0 2px 0 #5aa9e6;
+    .wyg-card:hover .wyg-shot img {
+      transform: scale(1.02);
+    }
   }
 </style>
