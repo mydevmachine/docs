@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+const base = import.meta.env.BASE_URL
+const questions = 'https://github.com/mydevmachine/devmachine/discussions'
+---
+
+<BaseLayout
+  title="Privacy - devmachine"
+  description="What the devmachine app, the CLI and this site send, and to whom. No account, no telemetry."
+>
+  <div class="frame pt-28 pb-12">
+  <article class="prose-doc max-w-3xl">
+    <h1 class="text-4xl sm:text-5xl font-light tracking-tight mb-6">Privacy</h1>
+    <p>
+      devmachine has no account and no telemetry. Your code, logins and configuration stay on your computer, on the
+      machines you set up, and in the places you choose to put them. We run no server that receives them.
+    </p>
+
+    <h2 id="app-and-cli">The app and the CLI</h2>
+    <p>They connect to:</p>
+    <ul>
+      <li>
+        <strong>Your machines</strong>, over SSH or your own private network. This includes your hubs, if you run any.
+      </li>
+      <li>
+        <strong>GitHub</strong>, to look for new versions and to download the CLI, the app and the packages.
+      </li>
+      <li>
+        <strong>Unsplash</strong>, when the app downloads a background photo.
+      </li>
+      <li>
+        <strong>The services you connect</strong>, such as Claude, Codex, Cloudflare or Tailscale, with your own
+        login. What you send them follows their own privacy policies. A coding agent sends your prompts, and the
+        code it reads, to its provider.
+      </li>
+    </ul>
+    <p>Packages install software from its own sources, such as Homebrew, apt and npm.</p>
+
+    <h2 id="site">This site</h2>
+    <p>
+      The site sets no advertising or tracking cookies, and has no analytics. If you change the theme,
+      your browser remembers it. That choice stays in your browser.
+    </p>
+    <p>
+      GitHub Pages hosts the site, Cloudflare delivers it, and Google Fonts serves its typeface. Like any web server,
+      they see your IP address and browser when a page loads.
+    </p>
+
+    <h2 id="questions">Questions</h2>
+    <p>
+      Ask on <a href={questions}>GitHub Discussions</a>. Discussions are public, so leave out passwords, tokens and
+      server addresses. The code is open too: <a href="https://github.com/mydevmachine/devmachine">the CLI</a>,
+      <a href="https://github.com/mydevmachine/packages">the packages</a> and
+      <a href="https://github.com/djalmaaraujo/devmachine-app">the app</a>.
+    </p>
+    <p>See also <a href={`${base}security/`}>Security</a>.</p>
+  </article>
+  </div>
+</BaseLayout>
