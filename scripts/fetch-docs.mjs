@@ -47,6 +47,7 @@ function sectionFor(relPath) {
   if (relPath === 'getting-started.md') return 'Getting started'
   if (relPath === 'agent-setup.md') return 'Getting started'
   if (relPath === 'what-you-need.md') return 'Getting started'
+  if (relPath === 'security.md') return 'Getting started'
   if (relPath === 'day-to-day.md') return 'Getting started'
   if (relPath === 'upgrade.md') return 'Getting started'
   if (relPath === 'supported-systems.md') return 'Getting started'
