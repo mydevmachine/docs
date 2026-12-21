@@ -1,0 +1,22 @@
+src/pages/privacy.astro
+  s_3b9a5220ecfe84::t_f778e4978e47be 1-56
+  s_3b9a5220ecfe84::t_e7e6f82a94e0ec 57-59
+src/layouts/BaseLayout.astro
+  s_3b9a5220ecfe84::t_6a129dbd88d953 46,151-152
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ebc4a233ff6387b84134125d7e82f53f44139a8f",
+  "prompts": {},
+  "sessions": {
+    "s_3b9a5220ecfe84": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "483fce43-b085-4d4c-8a2e-0a24a95f98fb",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Djalma Araujo <djalma@nossomos.cc>"
+    }
+  }
+}
