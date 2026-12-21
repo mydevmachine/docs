@@ -43,7 +43,7 @@ const ogImage = new URL(`${base}og.png`, Astro.site).href
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="devmachine — Be your own datacenter." />
+    <meta property="og:image:alt" content="devmachine: Your agents, orchestrated. They keep working after you close the laptop, on machines you own." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
@@ -148,6 +148,8 @@ const ogImage = new URL(`${base}og.png`, Astro.site).href
         </nav>
         <nav aria-label="Project" class="footer-col">
           <p class="footer-head">Project</p>
+          <a href="https://github.com/mydevmachine/devmachine/discussions" target="_blank" rel="noreferrer">Questions<span class="sr-only"> (opens in a new tab)</span></a>
+          <a href={`${base}privacy/`}>Privacy</a>
           <a href="https://github.com/mydevmachine/devmachine" target="_blank" rel="noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
           <a href="https://github.com/mydevmachine/devmachine/blob/main/LICENSE" target="_blank" rel="noreferrer">License<span class="sr-only"> (opens in a new tab)</span></a>
           {
